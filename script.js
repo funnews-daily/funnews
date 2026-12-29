@@ -406,3 +406,119 @@ if (shared) openModal(shared === 'hero' ? 'hero' : Number(shared));
     }
     link.href = canvas.toDataURL('image/png');
 })();
+// --- РАДИО МУЛЬТИВСЕЛЕННОЙ (Web Audio API) ---
+let audioCtx = null;
+let radioPlaying = false;
+let radioNodes = [];
+
+function stopRadioNodes() {
+    radioNodes.forEach(node => {
+        try { node.stop(); } catch (e) {}
+        try { node.disconnect(); } catch (e) {}
+    });
+    radioNodes = [];
+}
+
+function startWorldSound(world) {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    stopRadioNodes();
+
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    masterGain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 1.5);
+    masterGain.connect(audioCtx.destination);
+
+    // Генератор мягкого шума (для дождя или северного ветра)
+    const bufferSize = audioCtx.sampleRate * 2;
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+    }
+
+    if (world === 'cyberpunk') {
+        // Мягкий шум ночного дождя Найт-Сити
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        noise.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 650;
+
+        noise.connect(filter);
+        filter.connect(masterGain);
+        noise.start();
+        radioNodes.push(noise, filter, masterGain);
+    } else if (world === 'skyrim') {
+        // Шелест ветра Высокого Хротгара
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        noise.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 320;
+        filter.Q.value = 3.5;
+
+        const lfo = audioCtx.createOscillator();
+        lfo.frequency.value = 0.15;
+        const lfoGain = audioCtx.createGain();
+        lfoGain.gain.value = 140;
+
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+        noise.connect(filter);
+        filter.connect(masterGain);
+
+        noise.start();
+        lfo.start();
+        radioNodes.push(noise, filter, lfo, lfoGain, masterGain);
+    } else {
+        // Тёплый космический эмбиент (Вселенная Добра / Все миры)
+        [110, 164.81, 220].forEach(freq => {
+            const osc = audioCtx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+
+            const oscGain = audioCtx.createGain();
+            oscGain.gain.value = 0.25;
+
+            osc.connect(oscGain);
+            oscGain.connect(masterGain);
+            osc.start();
+            radioNodes.push(osc, oscGain);
+        });
+        radioNodes.push(masterGain);
+    }
+}
+
+function toggleRadio() {
+    const btn = document.getElementById('radio-btn');
+    if (radioPlaying) {
+        stopRadioNodes();
+        radioPlaying = false;
+        btn.classList.remove('active-radio');
+        btn.innerText = '🎧 Эфир';
+    } else {
+        radioPlaying = true;
+        btn.classList.add('active-radio');
+        btn.innerText = '📻 В эфире';
+        startWorldSound(currentFilter);
+    }
+}
+
+// Автоматически меняем звук при переключении категорий, если радио включено
+const originalRenderNews = renderNews;
+renderNews = function(filter = currentFilter) {
+    const prevFilter = currentFilter;
+    originalRenderNews(filter);
+    if (radioPlaying && prevFilter !== currentFilter) {
+        startWorldSound(currentFilter);
+    }
+};
