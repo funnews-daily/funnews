@@ -543,12 +543,13 @@ renderNews = function(filter = currentFilter) {
     if (radioPlaying && prevFilter !== currentFilter) {
         startWorldSound(currentFilter);
     }
-	// Вывод версии сайта в подвале
+};
+
+// Вывод версии сайта в подвале при загрузке страницы
 const footerText = document.querySelector('footer p');
 if (footerText) {
     footerText.innerHTML += ` &bull; <span style="opacity: 0.7; font-size: 0.85rem;">Версия ${SITE_VERSION}</span>`;
 }
 
-};
 
 
