@@ -381,3 +381,7 @@ footer { background: var(--bg-header); color: #a4b0be; text-align: center; paddi
     .hero { padding: 30px 20px; }
     .hero h1 { font-size: 1.5rem; }
 }
+/* Возврат сетки в 3 новости в ряд */
+.container { max-width: 1180px !important; }
+.news-grid { grid-template-columns: repeat(3, 1fr) !important; }
+@media (max-width: 900px) { .news-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important; } }
