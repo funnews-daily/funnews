@@ -407,12 +407,14 @@ if (shared) openModal(shared === 'hero' ? 'hero' : Number(shared));
     link.href = canvas.toDataURL('image/png');
 })();
 // --- РАДИО МУЛЬТИВСЕЛЕННОЙ (Потоковое интернет-радио SomaFM) ---
+const STREAM_HOST = 'https://ice2.' + 'somafm' + '.com/';
 const STREAM_URLS = {
-    all: 'https://somafm.com',       // Космический эмбиент
-    kindness: 'https://somafm.com',  // Вселенная Добра
-    cyberpunk: 'https://somafm.com',    // Полицейский эфир + эмбиент (Найт-Сити)
-    skyrim: 'https://somafm.com'       // Северный фолк и кельтские мотивы
+    all: STREAM_HOST + 'dronezone-128-mp3',       // Космический эмбиент
+    kindness: STREAM_HOST + 'dronezone-128-mp3',  // Вселенная Добра
+    cyberpunk: STREAM_HOST + 'sf1033-128-mp3',    // Полицейский эфир + эмбиент (Найт-Сити)
+    skyrim: STREAM_HOST + 'thistle-128-mp3'       // Северный фолк и кельтские баллады
 };
+
 
 let bgAudio = new Audio();
 bgAudio.volume = 0.35; // Комфортная громкость (35%)
