@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FunNews — Самые свежие и интересные новости</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --dark: #2f3542;
+            --light: #f1f2f6;
+            --white: #ffffff;
+            --gray: #747d8c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Шапка сайта */
+        header {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1rem;
+            margin-left: 15px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: var(--primary);
+        }
+
+        /* Главная новость */
+        .hero {
+            background: linear-gradient(rgba(47, 53, 66, 0.75), rgba(47, 53, 66, 0.85)), url('https://unsplash.com') center/cover;
+            color: var(--white);
+            padding: 60px 40px;
+            border-radius: 12px;
+            margin: 30px 0;
+        }
+
+        .badge {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            max-width: 700px;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin-bottom: 20px;
+            color: #dfe4ea;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Сетка новостей */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .card-category {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        /* Модальное окно для чтения статьи */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 700px;
+            width: 100%;
+            border-radius: 12px;
+            padding: 30px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            border: none;
+            background: none;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        /* Подвал */
+        footer {
+            background: var(--dark);
+            color: #a4b0be;
+            text-align: center;
+            padding: 25px 0;
+            margin-top: auto;
+        }
+
+        @media (max-width: 600px) {
+            .hero { padding: 30px 20px; }
+            .hero h1 { font-size: 1.6rem; }
+            nav button { margin: 5px 5px 0 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">Fun<span>News</span></a>
+            <nav id="filters">
+                <button class="active" data-cat="all">Все новости</button>
+                <button data-cat="tech">Технологии</button>
+                <button data-cat="fun">Развлечения</button>
+                <button data-cat="science">Наука</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Главная новость -->
+        <section class="hero">
+            <span class="badge">Новость дня</span>
+            <h1>Искусственный интеллект научился придумывать мемы смешнее людей</h1>
+            <p>Новое исследование показало, что нейросети теперь лучше понимают иронию и локальный юмор, чем среднестатистический пользователь интернета.</p>
+            <button class="btn" onclick="openModal('hero')">Читать полностью</button>
+        </section>
+
+        <!-- Сетка карточек -->
+        <section class="news-grid" id="news-container">
+            <!-- Новости подгружаются из скрипта ниже -->
+        </section>
+    </main>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="article-modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <span class="badge" id="modal-cat">Категория</span>
+            <h2 id="modal-title">Заголовок</h2>
+            <p style="color: var(--gray); font-size: 0.9rem; margin-top: 5px;" id="modal-date">Дата</p>
+            <img id="modal-img" src="" alt="Иллюстрация">
+            <p id="modal-text" style="font-size: 1.05rem; line-height: 1.7;"></p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 FunNews. Сделано на GitHub Pages.</p>
+        </div>
+    </footer>
+
+    <script>
+        // База ваших новостей (редактируйте и добавляйте новые сюда)
+        const articles = [
+            {
+                id: 1,
+                category: 'tech',
+                categoryName: 'Технологии',
+                title: 'Представлен смартфон, который держит заряд целую неделю',
+                date: '29 декабря 2026',
+                image: 'https://unsplash.com',
+                summary: 'Инженеры применили новый тип твердотельного аккумулятора, сохранив привычную толщину корпуса.',
+                fullText: 'Инженеры применили новый тип твердотельного аккумулятора, сохранив привычную толщину корпуса всего в 7.8 мм. По словам разработчиков, при активном использовании соцсетей, камеры и навигации устройство способно проработать до 7 дней без подзарядки. Первые поставки ожидаются уже весной.'
+            },
+            {
+                id: 2,
+                category: 'fun',
+                categoryName: 'Развлечения',
+                title: 'Кот из Японии стал почетным начальником железнодорожной станции',
+                date: '28 декабря 2026',
+                image: 'https://unsplash.com',
+                summary: 'Пушистый сотрудник ежедневно встречает пассажиров в форменной фуражке и привлекает тысячи туристов.',
+                fullText: 'Пушистый сотрудник ежедневно встречает пассажиров в форменной фуражке и привлекает тысячи туристов в небольшой японский городок. За год пассажиропоток на этой ветке вырос на 40%, что спасло местную железную дорогу от закрытия. В зарплату кота входит неограниченный запас премиального корма.'
+            },
+            {
+                id: 3,
+                category: 'science',
+                categoryName: 'Наука',
+                title: 'Астрономы обнаружили планету, где идут дожди из жидкого стекла',
+                date: '27 декабря 2026',
+                image: 'https://unsplash.com',
+                summary: 'Экзопланета расположена в 64 световых годах от Земли и имеет ярко-синий цвет атмосферы.',
+                fullText: 'Экзопланета расположена в 64 световых годах от Земли и имеет ярко-синий цвет атмосферы. Из-за экстремальных температур и ветров, достигающих скорости 7000 км/ч, частицы силикатов в атмосфере плавятся и выпадают в виде горизонтальных стеклянных осадков.'
+            }
+        ];
+
+        const heroArticle = {
+            categoryName: 'Новость дня',
+            title: 'Искусственный интеллект научился придумывать мемы смешнее людей',
+            date: '29 декабря 2026',
+            image: 'https://unsplash.com',
+            fullText: 'В рамках слепого тестирования 500 добровольцев оценивали подборки картинок, созданных профессиональными авторами и новой языковой моделью. В 62% случаев участники отметили сгенерированные шутки как более остроумные и актуальные. Эксперты связывают это с тем, что алгоритм анализирует миллионы реакций в реальном времени.'
+        };
+
+        const container = document.getElementById('news-container');
+        const filterButtons = document.querySelectorAll('#filters button');
+
+        // Отрисовка карточек
+        function renderNews(filter = 'all') {
+            container.innerHTML = '';
+            const filtered = filter === 'all' ? articles : articles.filter(a => a.category === filter);
+
+            filtered.forEach(article => {
+                const card = document.createElement('article');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${article.image}" alt="${article.title}">
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-category">${article.categoryName}</span>
+                            <span>${article.date}</span>
+                        </div>
+                        <h2>${article.title}</h2>
+                        <p>${article.summary}</p>
+                        <button class="read-more" onclick="openModal(${article.id})">Читать далее &rarr;</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Фильтрация по рубрикам
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderNews(btn.dataset.cat);
+            });
+        });
+
+        // Управление модальным окном
+        const modal = document.getElementById('article-modal');
+
+        function openModal(id) {
+            const data = id === 'hero' ? heroArticle : articles.find(a => a.id === id);
+            if (!data) return;
+
+            document.getElementById('modal-cat').innerText = data.categoryName;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-date').innerText = data.date;
+            document.getElementById('modal-img').src = data.image;
+            document.getElementById('modal-text').innerText = data.fullText;
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target === modal) closeModal();
+        }
+
+        // Запуск при загрузке
+        renderNews();
+    </script>
+</body>
+</html>
