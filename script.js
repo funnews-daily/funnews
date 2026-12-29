@@ -406,193 +406,47 @@ if (shared) openModal(shared === 'hero' ? 'hero' : Number(shared));
     }
     link.href = canvas.toDataURL('image/png');
 })();
-// --- РАДИО МУЛЬТИВСЕЛЕННОЙ (Web Audio API) ---
-let audioCtx = null;
+// --- РАДИО МУЛЬТИВСЕЛЕННОЙ (Потоковое интернет-радио SomaFM) ---
+const STREAM_URLS = {
+    all: 'https://somafm.com',       // Космический эмбиент
+    kindness: 'https://somafm.com',  // Вселенная Добра
+    cyberpunk: 'https://somafm.com',    // Полицейский эфир + эмбиент (Найт-Сити)
+    skyrim: 'https://somafm.com'       // Северный фолк и кельтские мотивы
+};
+
+let bgAudio = new Audio();
+bgAudio.volume = 0.35; // Комфортная громкость (35%)
 let radioPlaying = false;
-let radioNodes = [];
-let cityTimers = [];
-
-function stopRadioNodes() {
-    cityTimers.forEach(t => clearInterval(t));
-    cityTimers = [];
-    radioNodes.forEach(node => {
-        try { node.stop(); } catch (e) {}
-        try { node.disconnect(); } catch (e) {}
-    });
-    radioNodes = [];
-}
-
-// Звук пролетающего мимо аэрокара (ави)
-function triggerFlybyCar(dest) {
-    if (!audioCtx || !radioPlaying) return;
-    const now = audioCtx.currentTime;
-
-    const osc = audioCtx.createOscillator();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(190 + Math.random() * 80, now);
-    osc.frequency.exponentialRampToValueAtTime(65, now + 2.4);
-
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(300, now);
-    filter.frequency.exponentialRampToValueAtTime(1100, now + 0.9);
-    filter.frequency.exponentialRampToValueAtTime(180, now + 2.4);
-
-    const gain = audioCtx.createGain();
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.18, now + 0.9);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
-
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(dest);
-
-    osc.start(now);
-    osc.stop(now + 2.5);
-}
-
-// Далёкая полицейская сирена NCPD
-function triggerDistantSiren(dest) {
-    if (!audioCtx || !radioPlaying) return;
-    const now = audioCtx.currentTime;
-
-    const osc = audioCtx.createOscillator();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(520, now);
-    osc.frequency.linearRampToValueAtTime(680, now + 0.7);
-    osc.frequency.linearRampToValueAtTime(520, now + 1.4);
-    osc.frequency.linearRampToValueAtTime(680, now + 2.1);
-    osc.frequency.linearRampToValueAtTime(520, now + 2.8);
-
-    const filter = audioCtx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.value = 600;
-    filter.Q.value = 4;
-
-    const gain = audioCtx.createGain();
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.05, now + 0.5);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 3.0);
-
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(dest);
-
-    osc.start(now);
-    osc.stop(now + 3.0);
-}
 
 function startWorldSound(world) {
-    if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-    }
-    stopRadioNodes();
+    const streamUrl = STREAM_URLS[world] || STREAM_URLS.all;
+    const btn = document.getElementById('radio-btn');
 
-    const masterGain = audioCtx.createGain();
-    masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-    masterGain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 1.2);
-    masterGain.connect(audioCtx.destination);
-    radioNodes.push(masterGain);
-
-    const bufferSize = audioCtx.sampleRate * 2;
-    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-    const data = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-        data[i] = Math.random() * 2 - 1;
+    if (bgAudio.src !== streamUrl) {
+        bgAudio.src = streamUrl;
     }
 
-    if (world === 'cyberpunk') {
-        // 1. Фон дождя и городских улиц
-        const rain = audioCtx.createBufferSource();
-        rain.buffer = noiseBuffer;
-        rain.loop = true;
-        const rainFilter = audioCtx.createBiquadFilter();
-        rainFilter.type = 'lowpass';
-        rainFilter.frequency.value = 550;
-        const rainGain = audioCtx.createGain();
-        rainGain.gain.value = 0.45;
-        rain.connect(rainFilter);
-        rainFilter.connect(rainGain);
-        rainGain.connect(masterGain);
-        rain.start();
-
-        // 2. Низкий гул мегаполиса и трансформаторов
-        const cityHum = audioCtx.createOscillator();
-        cityHum.type = 'sawtooth';
-        cityHum.frequency.value = 55;
-        const humFilter = audioCtx.createBiquadFilter();
-        humFilter.type = 'lowpass';
-        humFilter.frequency.value = 110;
-        const humGain = audioCtx.createGain();
-        humGain.gain.value = 0.35;
-        cityHum.connect(humFilter);
-        humFilter.connect(humGain);
-        humGain.connect(masterGain);
-        cityHum.start();
-
-        radioNodes.push(rain, rainFilter, rainGain, cityHum, humFilter, humGain);
-
-        // 3. Периодический пролёт аэрокаров и далёкие сирены
-        setTimeout(() => triggerFlybyCar(masterGain), 800);
-        cityTimers.push(setInterval(() => triggerFlybyCar(masterGain), 5500));
-        cityTimers.push(setInterval(() => triggerDistantSiren(masterGain), 11000));
-
-    } else if (world === 'skyrim') {
-        // Шелест ветра Высокого Хротгара
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = noiseBuffer;
-        noise.loop = true;
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.value = 320;
-        filter.Q.value = 3.5;
-
-        const lfo = audioCtx.createOscillator();
-        lfo.frequency.value = 0.15;
-        const lfoGain = audioCtx.createGain();
-        lfoGain.gain.value = 140;
-
-        lfo.connect(lfoGain);
-        lfoGain.connect(filter.frequency);
-        noise.connect(filter);
-        filter.connect(masterGain);
-
-        noise.start();
-        lfo.start();
-        radioNodes.push(noise, filter, lfo, lfoGain);
-    } else {
-        // Тёплый космический эмбиент (Вселенная Добра / Все миры)
-        [110, 164.81, 220].forEach(freq => {
-            const osc = audioCtx.createOscillator();
-            osc.type = 'sine';
-            osc.frequency.value = freq;
-
-            const oscGain = audioCtx.createGain();
-            oscGain.gain.value = 0.25;
-
-            osc.connect(oscGain);
-            oscGain.connect(masterGain);
-            osc.start();
-            radioNodes.push(osc, oscGain);
-        });
-    }
+    btn.innerText = '⏳ Подключение...';
+    bgAudio.play().then(() => {
+        btn.innerText = '📻 В эфире';
+    }).catch(() => {
+        btn.innerText = '⚠️ Поток недоступен';
+        radioPlaying = false;
+        btn.classList.remove('active-radio');
+    });
 }
 
 function toggleRadio() {
     const btn = document.getElementById('radio-btn');
     if (radioPlaying) {
-        stopRadioNodes();
+        bgAudio.pause();
+        bgAudio.src = ''; // Останавливаем загрузку трафика
         radioPlaying = false;
         btn.classList.remove('active-radio');
         btn.innerText = '🎧 Эфир';
     } else {
         radioPlaying = true;
         btn.classList.add('active-radio');
-        btn.innerText = '📻 В эфире';
         startWorldSound(currentFilter);
     }
 }
@@ -605,4 +459,5 @@ renderNews = function(filter = currentFilter) {
         startWorldSound(currentFilter);
     }
 };
+
 
