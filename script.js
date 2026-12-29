@@ -371,3 +371,38 @@ window.onclick = e => { if (e.target.id === 'article-modal') closeModal(); };
 initUI();
 const shared = new URLSearchParams(window.location.search).get('news');
 if (shared) openModal(shared === 'hero' ? 'hero' : Number(shared));
+// Автоматическая генерация фирменной фавиконки без внешних ссылок
+(function setFavicon() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+
+    // Тёмный фон с закругленными углами
+    ctx.fillStyle = '#1e133c';
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 64, 64, 16);
+    ctx.fill();
+
+    // Коралловое кольцо портала
+    ctx.strokeStyle = '#ff4757';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(32, 32, 22, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Белая буква F в центре
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 34px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('F', 33, 34);
+
+    let link = document.querySelector("link[rel~='icon']");
+    if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+    }
+    link.href = canvas.toDataURL('image/png');
+})();
