@@ -532,6 +532,64 @@
             .hero { padding: 30px 20px; }
             .hero h1 { font-size: 1.5rem; }
         }
+		        /* Виджет погоды в мультивселенной */
+        .weather-widget {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-top: 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .weather-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .weather-refresh {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .weather-item {
+            background: var(--bg-body);
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .weather-item:hover, .weather-item.active-world {
+            border-color: var(--primary);
+        }
+
+        .w-icon { font-size: 2rem; }
+        .w-info { display: flex; flex-direction: column; }
+        .w-world { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+        .w-temp { font-size: 1.05rem; font-weight: 800; color: var(--text-main); }
+        .w-desc { font-size: 0.82rem; color: var(--text-muted); }
+
     </style>
 </head>
 <body>
@@ -568,6 +626,15 @@
             <p>Специальный выпуск новостей из далекого будущего, неоновых мегаполисов и суровых северных провинций Тамриэля.</p>
             <button class="btn" onclick="openModal('hero')">Читать полностью</button>
         </section>
+		        <!-- Виджет погоды в мирах -->
+        <section class="weather-widget">
+            <div class="weather-header">
+                <span>🌡️ Метео-сводка мультивселенной (нажмите на мир для фильтра)</span>
+                <button class="weather-refresh" onclick="updateWeather(true)">🔄 Обновить сводку</button>
+            </div>
+            <div class="weather-grid" id="weather-grid"></div>
+        </section>
+
 
         <div class="toolbar">
             <div class="search-box">
@@ -1023,6 +1090,57 @@
         if (sharedNewsId) {
             openModal(sharedNewsId === 'hero' ? 'hero' : Number(sharedNewsId));
         }
+		        // Данные погоды для миров
+        const weatherForecasts = {
+            kindness: [
+                { icon: '☀️', temp: '+23°C', desc: 'Солнечно, лёгкий ванильный бриз' },
+                { icon: '🌈', temp: '+21°C', desc: 'Тёплый дождь из конфетти, радуга' }
+            ],
+            cyberpunk: [
+                { icon: '🌧️', temp: '+17°C', desc: 'Кислотный дождь, сбои оптики' },
+                { icon: '🌫️', temp: '+24°C', desc: 'Неоновый смог, безветренно' }
+            ],
+            skyrim: [
+                { icon: '❄️', temp: '-6°C', desc: 'Метель, порывы Фус-Ро-Да до 15 м/с' },
+                { icon: '🧀', temp: '-2°C', desc: 'Переменная облачность, осадки в виде сыра' }
+            ]
+        };
+
+        let weatherIdx = 0;
+
+        function updateWeather(next = false) {
+            if (next) weatherIdx = (weatherIdx + 1) % 2;
+            const worlds = [
+                { cat: 'kindness', name: 'Орбита Сатурна • Эдем-9' },
+                { cat: 'cyberpunk', name: 'Найт-Сити • 2077' },
+                { cat: 'skyrim', name: 'Вайтран • Тамриэль' }
+            ];
+
+            document.getElementById('weather-grid').innerHTML = worlds.map(w => {
+                const f = weatherForecasts[w.cat][weatherIdx];
+                const isActive = currentFilter === w.cat ? 'active-world' : '';
+                return `
+                    <div class="weather-item ${isActive}" onclick="selectWorldFromWeather('${w.cat}')">
+                        <span class="w-icon">${f.icon}</span>
+                        <div class="w-info">
+                            <span class="w-world">${w.name}</span>
+                            <span class="w-temp">${f.temp}</span>
+                            <span class="w-desc">${f.desc}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectWorldFromWeather(cat) {
+            const targetCat = currentFilter === cat ? 'all' : cat;
+            filterButtons.forEach(b => b.classList.toggle('active', b.dataset.cat === targetCat));
+            renderNews(targetCat);
+            updateWeather();
+        }
+
+        updateWeather();
+
     </script>
 </body>
 </html>
