@@ -7,10 +7,24 @@
     <style>
         :root {
             --primary: #ff4757;
-            --dark: #2f3542;
-            --light: #f1f2f6;
-            --white: #ffffff;
-            --gray: #747d8c;
+            --bg-body: #f1f2f6;
+            --bg-card: #ffffff;
+            --bg-header: #2f3542;
+            --text-main: #2f3542;
+            --text-muted: #747d8c;
+            --border-color: #e4e7ec;
+            --quote-bg: #f8f9fa;
+        }
+
+        /* Тёмная тема */
+        body.dark-theme {
+            --bg-body: #12141a;
+            --bg-card: #1e212b;
+            --bg-header: #0b0c10;
+            --text-main: #f1f2f6;
+            --text-muted: #a4b0be;
+            --border-color: #2f3542;
+            --quote-bg: #262a36;
         }
 
         * {
@@ -18,29 +32,68 @@
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            transition: background-color 0.2s, color 0.2s;
         }
 
         body {
-            background-color: var(--light);
-            color: var(--dark);
+            background-color: var(--bg-body);
+            color: var(--text-main);
             line-height: 1.6;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
         }
 
+        /* Бегущая строка срочных новостей */
+        .ticker-bar {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker 28s linear infinite;
+        }
+
+        .ticker-content:hover {
+            animation-play-state: paused;
+        }
+
+        .ticker-item {
+            cursor: pointer;
+            margin-right: 45px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .ticker-item:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
         header {
-            background-color: var(--dark);
-            color: var(--white);
+            background-color: var(--bg-header);
+            color: #ffffff;
             padding: 1rem 0;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1120px;
             margin: 0 auto;
             padding: 0 20px;
         }
@@ -56,7 +109,7 @@
         .logo {
             font-size: 1.8rem;
             font-weight: 800;
-            color: var(--white);
+            color: #ffffff;
             text-decoration: none;
             letter-spacing: -1px;
         }
@@ -65,12 +118,18 @@
             color: var(--primary);
         }
 
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
         nav button {
             background: none;
             border: none;
-            color: var(--white);
-            font-size: 0.95rem;
-            margin-left: 10px;
+            color: #ffffff;
+            font-size: 0.92rem;
             cursor: pointer;
             padding: 6px 12px;
             border-radius: 5px;
@@ -81,18 +140,72 @@
             background-color: var(--primary);
         }
 
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* Панель поиска */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex-grow: 1;
+            max-width: 420px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .results-count {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
         .hero {
             background: linear-gradient(135deg, #1e133c 0%, #3a1c71 50%, #d76d77 100%);
-            color: var(--white);
-            padding: 60px 40px;
+            color: #ffffff;
+            padding: 50px 40px;
             border-radius: 12px;
-            margin: 30px 0;
-            box-shadow: 0 10px 25px rgba(58, 28, 113, 0.2);
+            margin-top: 25px;
+            box-shadow: 0 10px 25px rgba(58, 28, 113, 0.25);
         }
 
         .badge {
             background-color: var(--primary);
-            color: var(--white);
+            color: #ffffff;
             padding: 4px 10px;
             border-radius: 4px;
             font-size: 0.8rem;
@@ -103,7 +216,7 @@
         }
 
         .hero h1 {
-            font-size: 2.1rem;
+            font-size: 2rem;
             margin-bottom: 15px;
             max-width: 750px;
             line-height: 1.25;
@@ -117,11 +230,11 @@
 
         .btn {
             background-color: var(--primary);
-            color: var(--white);
+            color: #ffffff;
             border: none;
             padding: 10px 20px;
             border-radius: 6px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: bold;
             cursor: pointer;
             transition: opacity 0.2s;
@@ -131,21 +244,28 @@
             opacity: 0.9;
         }
 
+        .btn-secondary {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
         .news-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
             gap: 25px;
             margin-bottom: 50px;
         }
 
         .card {
-            background: var(--white);
+            background: var(--bg-card);
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
             transition: transform 0.2s;
             display: flex;
             flex-direction: column;
+            border: 1px solid var(--border-color);
         }
 
         .card:hover {
@@ -189,7 +309,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            color: var(--white);
+            color: #ffffff;
             text-align: center;
             padding: 20px;
         }
@@ -236,7 +356,7 @@
             display: flex;
             justify-content: space-between;
             font-size: 0.85rem;
-            color: var(--gray);
+            color: var(--text-muted);
             margin-bottom: 10px;
         }
 
@@ -246,13 +366,13 @@
         }
 
         .card h2 {
-            font-size: 1.25rem;
+            font-size: 1.22rem;
             margin-bottom: 10px;
             line-height: 1.3;
         }
 
         .card p {
-            color: var(--gray);
+            color: var(--text-muted);
             font-size: 0.95rem;
             margin-bottom: 20px;
             flex-grow: 1;
@@ -262,7 +382,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-top: 1px solid #f1f2f6;
+            border-top: 1px solid var(--border-color);
             padding-top: 12px;
             margin-top: auto;
         }
@@ -280,8 +400,8 @@
 
         .card-reactions-preview {
             font-size: 0.85rem;
-            color: var(--gray);
-            background: #f8f9fa;
+            color: var(--text-muted);
+            background: var(--bg-body);
             padding: 4px 10px;
             border-radius: 15px;
             display: flex;
@@ -290,11 +410,20 @@
             cursor: pointer;
         }
 
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            color: var(--text-muted);
+        }
+
         .modal {
             display: none;
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0,0,0,0.7);
             z-index: 1000;
             justify-content: center;
             align-items: center;
@@ -302,7 +431,8 @@
         }
 
         .modal-content {
-            background: var(--white);
+            background: var(--bg-card);
+            color: var(--text-main);
             max-width: 740px;
             width: 100%;
             border-radius: 12px;
@@ -317,7 +447,7 @@
             top: 15px; right: 20px;
             font-size: 1.8rem;
             cursor: pointer;
-            color: var(--gray);
+            color: var(--text-muted);
             border: none;
             background: none;
         }
@@ -326,30 +456,27 @@
             font-size: 1.05rem;
             line-height: 1.75;
             margin-bottom: 16px;
-            color: var(--dark);
         }
 
         .article-body blockquote {
             border-left: 4px solid var(--primary);
-            background: var(--light);
+            background: var(--quote-bg);
             padding: 12px 18px;
             margin: 18px 0;
             border-radius: 0 8px 8px 0;
             font-style: italic;
-            color: #4b5563;
+            color: var(--text-muted);
         }
 
-        /* Блок реакций читателей */
         .reactions-box {
-            margin-top: 28px;
-            padding-top: 20px;
-            border-top: 2px solid var(--light);
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
         }
 
         .reactions-title {
             font-size: 0.95rem;
             font-weight: 700;
-            color: var(--dark);
             margin-bottom: 12px;
         }
 
@@ -363,58 +490,76 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            background: var(--light);
+            background: var(--bg-body);
             border: 2px solid transparent;
-            padding: 8px 14px;
+            padding: 7px 13px;
             border-radius: 25px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             cursor: pointer;
-            transition: all 0.15s ease;
-            color: var(--dark);
+            color: var(--text-main);
             font-weight: 600;
         }
 
         .reaction-btn:hover {
-            background: #e4e7ec;
             transform: scale(1.05);
         }
 
         .reaction-btn.selected {
-            background: #fff0f1;
+            background: rgba(255, 71, 87, 0.12);
             border-color: var(--primary);
             color: var(--primary);
         }
 
-        .reaction-btn .r-emoji {
-            font-size: 1.25rem;
+        .modal-nav-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         footer {
-            background: var(--dark);
+            background: var(--bg-header);
             color: #a4b0be;
             text-align: center;
             padding: 25px 0;
             margin-top: auto;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 700px) {
             .hero { padding: 30px 20px; }
-            .hero h1 { font-size: 1.6rem; }
-            nav button { margin: 5px 5px 0 0; }
+            .hero h1 { font-size: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Бегущая строка -->
+    <div class="ticker-bar">
+        <div class="ticker-content" id="ticker-list">
+            <span class="ticker-item" onclick="openModal(7)">⚡ СРОЧНО: Стража Вайтрана запретила ту'ум на рыночной площади</span>
+            <span class="ticker-item" onclick="openModal(4)">🦾 СБОЙ: В бюджетных глазных имплантах обнаружена реклама лапши</span>
+            <span class="ticker-item" onclick="openModal(1)">🪐 ДОБРО: На орбите Сатурна открылся заповедник обнимашек с ксено-котами</span>
+            <span class="ticker-item" onclick="openModal(8)">💀 ЗАБАСТОВКА: Драугры Ветреного Пика требуют индексации содержимого сундуков</span>
+        </div>
+    </div>
+
     <header>
         <div class="container header-content">
             <a href="#" class="logo">Fun<span>News</span></a>
-            <nav id="filters">
-                <button class="active" data-cat="all">Все новости (9)</button>
-                <button data-cat="kindness">Вселенная Добра</button>
-                <button data-cat="cyberpunk">Киберпанк</button>
-                <button data-cat="skyrim">Скайрим</button>
-            </nav>
+            <div class="nav-controls">
+                <nav id="filters">
+                    <button class="active" data-cat="all">Все (9)</button>
+                    <button data-cat="kindness">Вселенная Добра</button>
+                    <button data-cat="cyberpunk">Киберпанк</button>
+                    <button data-cat="skyrim">Скайрим</button>
+                </nav>
+                <button class="icon-btn" onclick="openRandomArticle()" title="Открыть случайную новость">🎲 Случайная</button>
+                <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Переключить тему">🌙 Тема</button>
+            </div>
         </div>
     </header>
 
@@ -426,29 +571,41 @@
             <button class="btn" onclick="openModal('hero')">Читать полностью</button>
         </section>
 
+        <!-- Поиск и счетчик -->
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="🔍 Поиск по новостям (например: сыр, импланты, коты)..." oninput="renderNews()">
+            </div>
+            <div class="results-count" id="results-count">Показано новостей: 9</div>
+        </div>
+
         <section class="news-grid" id="news-container"></section>
     </main>
 
     <div class="modal" id="article-modal">
-        <div class="modal-content">
+        <div class="modal-content" id="modal-scroll-area">
             <button class="close-btn" onclick="closeModal()">&times;</button>
             <span class="badge" id="modal-cat">Категория</span>
             <h2 id="modal-title">Заголовок</h2>
-            <p style="color: var(--gray); font-size: 0.9rem; margin-top: 5px;" id="modal-date">Дата</p>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;" id="modal-date">Дата</p>
             <div class="modal-media-box" id="modal-media"></div>
             <div class="article-body" id="modal-text"></div>
             
-            <!-- Панель реакций читателей -->
             <div class="reactions-box">
                 <div class="reactions-title">Как вам эта новость? Оставьте реакцию:</div>
                 <div class="reactions-list" id="modal-reactions"></div>
+            </div>
+
+            <div class="modal-nav-footer">
+                <button class="btn btn-secondary" id="copy-link-btn" onclick="copyArticleLink()">🔗 Скопировать ссылку</button>
+                <button class="btn" id="next-article-btn" onclick="openNextArticle()">Следующая новость &rarr;</button>
             </div>
         </div>
     </div>
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 FunNews. Сделано на GitHub Pages.</p>
+            <p>&copy; 2026 FunNews. Портал новостей мультивселенной.</p>
         </div>
     </footer>
 
@@ -464,7 +621,6 @@
         ];
 
         const articles = [
-            // --- ВСЕЛЕННАЯ ДОБРА ---
             {
                 id: 1,
                 category: 'kindness',
@@ -519,8 +675,6 @@
                     <p>По решению судейской коллегии дуэт получил золотой кубок и грант в размере 500 тысяч кредитов. Всю сумму роботы единогласно перевели в фонд модернизации и ремонта устаревших бытовых тостеров и кофеварок на окраинных колониях.</p>
                 `
             },
-
-            // --- КИБЕРПАНК ---
             {
                 id: 4,
                 category: 'cyberpunk',
@@ -534,7 +688,7 @@
                 summary: 'Владельцы бюджетной оптики «Око-Lite» жалуются, что при попытке моргнуть перед глазами всплывает 15-секундный ролик уличной закусочной без кнопки пропуска.',
                 fullText: `
                     <p>Массовый цифровой сбой парализовал нижние уровни мегаполиса: хакерская группировка «Неоновые Черви» взломала облачный сервер обновлений прошивки для самых популярных бюджетных глазных имплантов «Око-Lite v2.4». В результате более 40 тысяч горожан оказались заложниками навязчивого маркетинга в собственном зрительном нерве.</p>
-                    <p>При каждом двойном моргании в периферийном зрении пользователей запускается яркий голографический баннер уличной закусочной «Дядюшка Вонг», сопровождаемый громким джинглом прямо в слуховой кодек. Отключить трансляцию через стандартное меню настроек невозможно — кнопка «Закрыть» требует подписки уровня «Платина».</p>
+                    <p>При каждом двойном моргании в периферийном зрении пользователей запускается яркий голографический баннер уличной закусочной «Дядюшка Вонг», сопровождаемый громким джинглом прямо в слуховой кодеке. Отключить трансляцию через стандартное меню настроек невозможно — кнопка «Закрыть» требует подписки уровня «Платина».</p>
                     <blockquote>«Я вчера чуть не врезался в мусоровоз, потому что на самом интересном повороте у меня перед глазами вылезла акция "Два рамена по цене одного"! Рипердок просит 800 кредитов за откат прошивки», — возмущается курьер из промзоны Джек «Вспышка».</blockquote>
                     <p>Представители корпорации «БиоТех» признали уязвимость, но заявили, что бесплатный патч выйдет только в следующем квартале. В качестве временного решения официальная техподдержка порекомендовала клиентам «стараться моргать по очереди каждым глазом».</p>
                 `
@@ -575,8 +729,6 @@
                     <p>Поскольку данные банка так и не пострадали, руководство корпорации решило не выдвигать обвинений, а вместо этого предложило неудачливому хакеру должность шеф-повара в закрытой столовой для топ-менеджеров.</p>
                 `
             },
-
-            // --- СКАЙРИМ ---
             {
                 id: 7,
                 category: 'skyrim',
@@ -656,10 +808,22 @@
             `
         };
 
-        // Загрузка сохраненных реакций пользователя из localStorage
         let userVotes = JSON.parse(localStorage.getItem('funnews_votes') || '{}');
         let currentFilter = 'all';
         let currentModalId = null;
+
+        // Управление тёмной темой
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+            const isDark = document.body.classList.contains('dark-theme');
+            localStorage.setItem('funnews_theme', isDark ? 'dark' : 'light');
+            document.getElementById('theme-toggle').innerText = isDark ? '☀️ Светлая' : '🌙 Тёмная';
+        }
+
+        if (localStorage.getItem('funnews_theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+            document.getElementById('theme-toggle').innerText = '☀️ Светлая';
+        }
 
         function getArticleCounts(article) {
             const counts = { ...article.baseReactions };
@@ -673,8 +837,6 @@
         function getCardPreviewHtml(article) {
             const counts = getArticleCounts(article);
             const total = Object.values(counts).reduce((sum, val) => sum + val, 0);
-            
-            // Находим топ-3 самых популярных смайлика
             const topEmojis = REACTION_TYPES
                 .map(r => ({ emoji: r.emoji, count: counts[r.key] }))
                 .sort((a, b) => b.count - a.count)
@@ -690,8 +852,25 @@
 
         function renderNews(filter = currentFilter) {
             currentFilter = filter;
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
             container.innerHTML = '';
-            const filtered = filter === 'all' ? articles : articles.filter(a => a.category === filter);
+
+            let filtered = filter === 'all' ? articles : articles.filter(a => a.category === filter);
+
+            if (searchQuery) {
+                filtered = filtered.filter(a => 
+                    a.title.toLowerCase().includes(searchQuery) || 
+                    a.summary.toLowerCase().includes(searchQuery) ||
+                    a.fullText.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            document.getElementById('results-count').innerText = `Показано новостей: ${filtered.length}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="empty-state"><h3>Ничего не найдено 🛸</h3><p>Попробуйте изменить поисковый запрос или выбрать другую вселенную.</p></div>`;
+                return;
+            }
 
             filtered.forEach(article => {
                 const card = document.createElement('article');
@@ -751,9 +930,9 @@
         function toggleReaction(articleId, reactionKey) {
             const key = String(articleId);
             if (userVotes[key] === reactionKey) {
-                delete userVotes[key]; // Повторный клик снимает реакцию
+                delete userVotes[key];
             } else {
-                userVotes[key] = reactionKey; // Ставит или переключает реакцию
+                userVotes[key] = reactionKey;
             }
             localStorage.setItem('funnews_votes', JSON.stringify(userVotes));
 
@@ -772,6 +951,7 @@
             document.getElementById('modal-cat').innerText = data.categoryName;
             document.getElementById('modal-title').innerText = data.title;
             document.getElementById('modal-date').innerText = data.date;
+            document.getElementById('copy-link-btn').innerText = '🔗 Скопировать ссылку';
             
             const modalMedia = document.getElementById('modal-media');
             if (data.autoImagePath) {
@@ -790,6 +970,29 @@
             document.getElementById('modal-text').innerHTML = data.fullText;
             renderModalReactions(data);
             modal.style.display = 'flex';
+            document.getElementById('modal-scroll-area').scrollTop = 0;
+        }
+
+        function openRandomArticle() {
+            const randomIndex = Math.floor(Math.random() * articles.length);
+            openModal(articles[randomIndex].id);
+        }
+
+        function openNextArticle() {
+            if (currentModalId === 'hero') {
+                openModal(articles[0].id);
+                return;
+            }
+            const currentIndex = articles.findIndex(a => a.id === currentModalId);
+            const nextIndex = (currentIndex + 1) % articles.length;
+            openModal(articles[nextIndex].id);
+        }
+
+        function copyArticleLink() {
+            const url = window.location.origin + window.location.pathname + '?news=' + currentModalId;
+            navigator.clipboard.writeText(url).then(() => {
+                document.getElementById('copy-link-btn').innerText = '✅ Ссылка скопирована!';
+            });
         }
 
         function closeModal() {
@@ -801,7 +1004,13 @@
             if (event.target === modal) closeModal();
         }
 
+        // Авто-открытие новости, если перешли по прямой ссылке ?news=ID
+        const urlParams = new URLSearchParams(window.location.search);
+        const sharedNewsId = urlParams.get('news');
         renderNews();
+        if (sharedNewsId) {
+            openModal(sharedNewsId === 'hero' ? 'hero' : Number(sharedNewsId));
+        }
     </script>
 </body>
 </html>
