@@ -82,11 +82,12 @@
         }
 
         .hero {
-            background: linear-gradient(rgba(47, 53, 66, 0.7), rgba(47, 53, 66, 0.85)), url('https://unsplash.com') center/cover;
+            background: linear-gradient(135deg, #1e133c 0%, #3a1c71 50%, #d76d77 100%);
             color: var(--white);
             padding: 60px 40px;
             border-radius: 12px;
             margin: 30px 0;
+            box-shadow: 0 10px 25px rgba(58, 28, 113, 0.2);
         }
 
         .badge {
@@ -111,7 +112,7 @@
         .hero p {
             max-width: 650px;
             margin-bottom: 20px;
-            color: #dfe4ea;
+            color: #f1f2f6;
         }
 
         .btn {
@@ -155,6 +156,7 @@
             width: 100%;
             height: 200px;
             object-fit: cover;
+            display: block;
         }
 
         .card-body {
@@ -235,7 +237,7 @@
 
         .modal-content img {
             width: 100%;
-            height: 300px;
+            height: 260px;
             object-fit: cover;
             border-radius: 8px;
             margin: 15px 0;
@@ -273,7 +275,7 @@
     <main class="container">
         <section class="hero">
             <span class="badge">Эксклюзив мультивселенной</span>
-            <h1>Межпространственный портал объединил три мира: от солнечного Содружества до заснеженного Вайтрана</h1>
+            <h1>Межпространственный портал объединил три мира: от солнечного будущего до заснеженного Вайтрана</h1>
             <p>Специальный выпуск новостей из далекого будущего, неоновых мегаполисов и суровых северных провинций Тамриэля.</p>
             <button class="btn" onclick="openModal('hero')">Читать полностью</button>
         </section>
@@ -299,6 +301,15 @@
     </footer>
 
     <script>
+        // Встроенные иллюстрации для каждой вселенной
+        const artKindness = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://w3.org" viewBox="0 0 600 300"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00b09b"/><stop offset="100%" stop-color="#96c93d"/></linearGradient></defs><rect width="600" height="300" fill="url(#g1)"/><circle cx="460" cy="95" r="55" fill="#fff7ae" opacity="0.9"/><circle cx="460" cy="95" r="75" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.5"/><path d="M0 240 Q150 180 300 230 T600 200 L600 300 L0 300 Z" fill="#ffffff" opacity="0.25"/><path d="M0 265 Q200 220 400 260 T600 240 L600 300 L0 300 Z" fill="#ffffff" opacity="0.4"/><text x="35" y="65" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="22" opacity="0.9">ЭДЕМ-9 • 3042 ГОД</text></svg>`);
+        
+        const artCyberpunk = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://w3.org" viewBox="0 0 600 300"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f0c29"/><stop offset="50%" stop-color="#302b63"/><stop offset="100%" stop-color="#ff007f"/></linearGradient></defs><rect width="600" height="300" fill="url(#g2)"/><rect x="60" y="90" width="60" height="210" fill="#14142b"/><rect x="140" y="50" width="80" height="250" fill="#1b1b3a"/><rect x="240" y="110" width="70" height="190" fill="#14142b"/><rect x="340" y="40" width="90" height="260" fill="#1b1b3a"/><rect x="450" y="80" width="85" height="220" fill="#14142b"/><circle cx="385" cy="120" r="35" fill="none" stroke="#00f3ff" stroke-width="5"/><circle cx="385" cy="120" r="14" fill="#ff007f"/><line x1="0" y1="260" x2="600" y2="260" stroke="#00f3ff" stroke-width="3"/><text x="35" y="55" fill="#00f3ff" font-family="monospace" font-weight="bold" font-size="22">CYBER-OPTICS v2.0</text></svg>`);
+        
+        const artSkyrim = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://w3.org" viewBox="0 0 600 300"><defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e3c72"/><stop offset="100%" stop-color="#2a5298"/></linearGradient></defs><rect width="600" height="300" fill="url(#g3)"/><path d="M0 120 Q150 60 300 110 T600 80 L600 150 Q450 180 300 140 T0 170 Z" fill="#43e97b" opacity="0.35"/><polygon points="80,300 220,100 360,300" fill="#cfd9df"/><polygon points="220,100 265,165 220,150 185,175" fill="#ffffff"/><polygon points="270,300 430,80 590,300" fill="#e2ebf0"/><polygon points="430,80 480,150 430,135 390,160" fill="#ffffff"/><text x="35" y="55" fill="#ffffff" font-family="serif" font-weight="bold" font-size="24" opacity="0.9">ВАЙТРАН • ТАМРИЭЛЬ</text></svg>`);
+
+        const artHero = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://w3.org" viewBox="0 0 800 300"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e133c"/><stop offset="50%" stop-color="#3a1c71"/><stop offset="100%" stop-color="#ff4757"/></linearGradient></defs><rect width="800" height="300" fill="url(#g4)"/><circle cx="400" cy="150" r="100" fill="none" stroke="#00f3ff" stroke-width="6" stroke-dasharray="20 10"/><circle cx="400" cy="150" r="70" fill="none" stroke="#ffbe76" stroke-width="4" stroke-dasharray="15 8"/><circle cx="400" cy="150" r="35" fill="#ffffff" opacity="0.85"/></svg>`);
+
         const articles = [
             {
                 id: 1,
@@ -306,7 +317,7 @@
                 categoryName: 'Вселенная Добра',
                 title: 'В 3042 году на орбите Сатурна открыли первый межгалактический заповедник обнимашек',
                 date: '29 декабря 3042',
-                image: 'https://unsplash.com',
+                image: artKindness,
                 summary: 'Галактический Совет Гармонии запустил орбитальную станцию, где пушистые ксеноморфы помогают космонавтам снимать стресс после долгих перелетов.',
                 fullText: 'В 3042 году человечество окончательно победило войны и дефицит ресурсов, сосредоточившись на эмоциональном благополучии всех разумных видов. Новая станция «Эдем-9» на орбите Сатурна оборудована садами с гравитацией 0.3g и населена дружелюбными телепатическими котами с Альфы Центавра. Любой путешественник может бесплатно провести здесь отпуск, заряжаясь чистым позитивом перед новым прыжком в гиперпространство.'
             },
@@ -316,7 +327,7 @@
                 categoryName: 'Киберпанк',
                 title: 'Корпорация «БиоТех» отозвала партию глазных имплантов из-за встроенной рекламы лапши',
                 date: '29 декабря 2077',
-                image: 'https://unsplash.com',
+                image: artCyberpunk,
                 summary: 'Владельцы бюджетной оптики «Око-Lite» жалуются, что при попытке моргнуть перед глазами всплывает 15-секундный ролик уличной закусочной.',
                 fullText: 'Скандал в нижних уровнях мегаполиса: хакерская группировка взломала серверы прошивки для популярных бюджетных нейроимплантов «Око-Lite». В результате тысячи жителей лишились возможности отключить всплывающие баннеры в периферийном зрении. Рипердоки уже предлагают неофициальный патч за пару сотен кредитов, однако официальная техподдержка советует просто «не моргать слишком часто» до выхода обновления.'
             },
@@ -326,7 +337,7 @@
                 categoryName: 'Скайрим',
                 title: 'Стража Вайтрана официально запретила кричать «Фус Ро Да» в черте города после инцидента на рынке',
                 date: '29 Эры Солнца, 4Э 201',
-                image: 'https://unsplash.com',
+                image: artSkyrim,
                 summary: 'Ярл Балгруф подписал указ после того, как неизвестный путник случайно сдул с прилавка триста головок эйдарского сыра.',
                 fullText: 'Торговцы Вайтрана наконец добились справедливости: теперь использование ту’ума в пределах городских стен приравнивается к нарушению общественного порядка и карается штрафом в 1000 септимов. Поводом послужил утренний случай, когда заезжий Довакин чихнул на рыночной площади, отправив прилавок Белетора в полет до самой Драконьей Пределы. Сам герой заявил страже, что является таном владения, и инцидент временно замяли.'
             }
@@ -334,9 +345,9 @@
 
         const heroArticle = {
             categoryName: 'Эксклюзив мультивселенной',
-            title: 'Межпространственный портал объединил три мира: от солнечного Содружества до заснеженного Вайтрана',
+            title: 'Межпространственный портал объединил три мира: от солнечного будущего до заснеженного Вайтрана',
             date: '29 декабря 2026',
-            image: 'https://unsplash.com',
+            image: artHero,
             fullText: 'Редакция FunNews запустила прямую трансляцию сразу из трех реальностей! Теперь в нашей ленте вы можете следить за добрыми открытиями далекого светлого будущего, остерегаться багов в новейших кибер-имплантах Найт-Сити и узнавать свежие сплетни из таверн Скайрима. Используйте меню сверху, чтобы переключаться между мирами.'
         };
 
