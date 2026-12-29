@@ -589,6 +589,37 @@
         .w-world { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
         .w-temp { font-size: 1.05rem; font-weight: 800; color: var(--text-main); }
         .w-desc { font-size: 0.82rem; color: var(--text-muted); }
+		        /* Кнопка озвучки статьи */
+        .tts-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .tts-btn {
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tts-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .tts-btn.speaking {
+            background: rgba(255, 71, 87, 0.15);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
 
     </style>
 </head>
@@ -652,6 +683,9 @@
             <span class="badge" id="modal-cat">Категория</span>
             <h2 id="modal-title">Заголовок</h2>
             <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;" id="modal-date">Дата</p>
+			            <div class="tts-bar">
+                <button class="tts-btn" id="tts-btn" onclick="toggleSpeech()">🔊 Прослушать новость</button>
+            </div>
             <div class="modal-media-box" id="modal-media"></div>
             <div class="article-body" id="modal-text"></div>
             
@@ -1140,6 +1174,43 @@
         }
 
         updateWeather();
+		        // Озвучка текста новости (Web Speech API)
+        function toggleSpeech() {
+            if (!('speechSynthesis' in window)) {
+                alert('Ваш браузер не поддерживает озвучивание текста.');
+                return;
+            }
+
+            const btn = document.getElementById('tts-btn');
+
+            // Если уже читает — останавливаем
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                btn.classList.remove('speaking');
+                btn.innerText = '🔊 Прослушать новость';
+                return;
+            }
+
+            const title = document.getElementById('modal-title').innerText;
+            const bodyText = document.getElementById('modal-text').innerText;
+            const utterance = new SpeechSynthesisUtterance(`${title}. ${bodyText}`);
+            utterance.lang = 'ru-RU';
+            utterance.rate = 1.05; // Чуть бодрее стандартного темпа
+
+            utterance.onend = () => {
+                btn.classList.remove('speaking');
+                btn.innerText = '🔊 Прослушать новость';
+            };
+
+            utterance.onerror = () => {
+                btn.classList.remove('speaking');
+                btn.innerText = '🔊 Прослушать новость';
+            };
+
+            btn.classList.add('speaking');
+            btn.innerText = '⏹️ Остановить озвучку';
+            window.speechSynthesis.speak(utterance);
+        }
 
     </script>
 </body>
