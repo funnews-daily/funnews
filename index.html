@@ -152,6 +152,24 @@
             transform: translateY(-5px);
         }
 
+        /* Стили для настоящих фото */
+        .card-photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .modal-photo {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: block;
+        }
+
+        /* Баннеры-картинки для карточек без фото */
         .card-banner {
             width: 100%;
             height: 200px;
@@ -182,7 +200,6 @@
             border-radius: 20px;
         }
 
-        /* Варианты фонов для обложек */
         .bg-kindness { background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%); }
         .bg-kindness-2 { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
         .bg-kindness-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
@@ -335,9 +352,7 @@
             <span class="badge" id="modal-cat">Категория</span>
             <h2 id="modal-title">Заголовок</h2>
             <p style="color: var(--gray); font-size: 0.9rem; margin-top: 5px;" id="modal-date">Дата</p>
-            <div class="modal-banner" id="modal-banner">
-                <span class="emoji" id="modal-emoji"></span>
-            </div>
+            <div id="modal-media"></div>
             <p id="modal-text" style="font-size: 1.05rem; line-height: 1.7;"></p>
         </div>
     </div>
@@ -355,6 +370,7 @@
                 id: 1,
                 category: 'kindness',
                 categoryName: 'Вселенная Добра',
+                image: '', // Сюда можно вписать имя файла, например: 'добро1.jpg'
                 bannerClass: 'bg-kindness',
                 emoji: '🪐🐱✨',
                 bannerLabel: 'Эдем-9 • Орбита Сатурна',
@@ -367,6 +383,7 @@
                 id: 2,
                 category: 'kindness',
                 categoryName: 'Вселенная Добра',
+                image: '',
                 bannerClass: 'bg-kindness-2',
                 emoji: '🌳🎶🍭',
                 bannerLabel: 'Новое Вега • Планета-сад',
@@ -379,6 +396,7 @@
                 id: 3,
                 category: 'kindness',
                 categoryName: 'Вселенная Добра',
+                image: '',
                 bannerClass: 'bg-kindness-3',
                 emoji: '🤖💃🏆',
                 bannerLabel: 'Пояс Астероидов • Турнир',
@@ -393,6 +411,7 @@
                 id: 4,
                 category: 'cyberpunk',
                 categoryName: 'Киберпанк',
+                image: '',
                 bannerClass: 'bg-cyberpunk',
                 emoji: '🦾👁️🍜',
                 bannerLabel: 'Cyber-Optics v2.0',
@@ -405,6 +424,7 @@
                 id: 5,
                 category: 'cyberpunk',
                 categoryName: 'Киберпанк',
+                image: '',
                 bannerClass: 'bg-cyberpunk-2',
                 emoji: '☕⚡🦿',
                 bannerLabel: 'Апгрейд «Бариста-Про»',
@@ -417,6 +437,7 @@
                 id: 6,
                 category: 'cyberpunk',
                 categoryName: 'Киберпанк',
+                image: '',
                 bannerClass: 'bg-cyberpunk-3',
                 emoji: '💾🧠🥐',
                 bannerLabel: 'Сбой нейро-чипа',
@@ -431,6 +452,7 @@
                 id: 7,
                 category: 'skyrim',
                 categoryName: 'Скайрим',
+                image: 'скайрим1.jpg', // ВАША КАРТИНКА (если файл .png или .webp — поменяйте расширение здесь)
                 bannerClass: 'bg-skyrim',
                 emoji: '🐉🏔️🧀',
                 bannerLabel: 'Вайтран • Тамриэль',
@@ -443,6 +465,7 @@
                 id: 8,
                 category: 'skyrim',
                 categoryName: 'Скайрим',
+                image: '',
                 bannerClass: 'bg-skyrim-2',
                 emoji: '💀⚔️📜',
                 bannerLabel: 'Ветреный Пик • Забастовка',
@@ -455,6 +478,7 @@
                 id: 9,
                 category: 'skyrim',
                 categoryName: 'Скайрим',
+                image: '',
                 bannerClass: 'bg-skyrim-3',
                 emoji: '🦍❄️🧗',
                 bannerLabel: 'Высокий Хротгар • Сервис',
@@ -467,6 +491,7 @@
 
         const heroArticle = {
             categoryName: 'Эксклюзив мультивселенной',
+            image: '',
             bannerClass: 'bg-hero',
             emoji: '🌀🌌⚔️',
             title: 'Межпространственный портал объединил три мира: от солнечного будущего до заснеженного Вайтрана',
@@ -484,11 +509,17 @@
             filtered.forEach(article => {
                 const card = document.createElement('article');
                 card.className = 'card';
+                
+                // Если указано фото — показываем его, иначе — цветной баннер
+                const mediaHtml = article.image 
+                    ? `<img src="${article.image}" alt="${article.title}" class="card-photo">`
+                    : `<div class="card-banner ${article.bannerClass}">
+                           <span class="emoji">${article.emoji}</span>
+                           <span class="banner-label">${article.bannerLabel}</span>
+                       </div>`;
+
                 card.innerHTML = `
-                    <div class="card-banner ${article.bannerClass}">
-                        <span class="emoji">${article.emoji}</span>
-                        <span class="banner-label">${article.bannerLabel}</span>
-                    </div>
+                    ${mediaHtml}
                     <div class="card-body">
                         <div class="card-meta">
                             <span class="card-category">${article.categoryName}</span>
@@ -521,12 +552,17 @@
             document.getElementById('modal-title').innerText = data.title;
             document.getElementById('modal-date').innerText = data.date;
             
-            const modalBanner = document.getElementById('modal-banner');
-            modalBanner.className = 'modal-banner ' + data.bannerClass;
-            document.getElementById('modal-emoji').innerText = data.emoji;
+            const modalMedia = document.getElementById('modal-media');
+            if (data.image) {
+                modalMedia.innerHTML = `<img src="${data.image}" alt="${data.title}" class="modal-photo">`;
+            } else {
+                modalMedia.innerHTML = `
+                    <div class="modal-banner ${data.bannerClass}">
+                        <span class="emoji">${data.emoji}</span>
+                    </div>`;
+            }
             
             document.getElementById('modal-text').innerText = data.fullText;
-
             modal.style.display = 'flex';
         }
 
