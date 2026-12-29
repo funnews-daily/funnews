@@ -258,6 +258,15 @@
             flex-grow: 1;
         }
 
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f1f2f6;
+            padding-top: 12px;
+            margin-top: auto;
+        }
+
         .read-more {
             color: var(--primary);
             font-weight: bold;
@@ -267,6 +276,18 @@
             border: none;
             text-align: left;
             font-size: 0.95rem;
+        }
+
+        .card-reactions-preview {
+            font-size: 0.85rem;
+            color: var(--gray);
+            background: #f8f9fa;
+            padding: 4px 10px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
         }
 
         .modal {
@@ -286,7 +307,7 @@
             width: 100%;
             border-radius: 12px;
             padding: 30px;
-            max-height: 85vh;
+            max-height: 88vh;
             overflow-y: auto;
             position: relative;
         }
@@ -301,7 +322,6 @@
             background: none;
         }
 
-        /* Оформление абзацев и цитат внутри полной статьи */
         .article-body p {
             font-size: 1.05rem;
             line-height: 1.75;
@@ -317,6 +337,56 @@
             border-radius: 0 8px 8px 0;
             font-style: italic;
             color: #4b5563;
+        }
+
+        /* Блок реакций читателей */
+        .reactions-box {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 2px solid var(--light);
+        }
+
+        .reactions-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .reactions-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .reaction-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--light);
+            border: 2px solid transparent;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .reaction-btn:hover {
+            background: #e4e7ec;
+            transform: scale(1.05);
+        }
+
+        .reaction-btn.selected {
+            background: #fff0f1;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .reaction-btn .r-emoji {
+            font-size: 1.25rem;
         }
 
         footer {
@@ -367,6 +437,12 @@
             <p style="color: var(--gray); font-size: 0.9rem; margin-top: 5px;" id="modal-date">Дата</p>
             <div class="modal-media-box" id="modal-media"></div>
             <div class="article-body" id="modal-text"></div>
+            
+            <!-- Панель реакций читателей -->
+            <div class="reactions-box">
+                <div class="reactions-title">Как вам эта новость? Оставьте реакцию:</div>
+                <div class="reactions-list" id="modal-reactions"></div>
+            </div>
         </div>
     </div>
 
@@ -379,6 +455,14 @@
     <script>
         const IMAGE_EXT = 'jpg';
 
+        const REACTION_TYPES = [
+            { key: 'fire', emoji: '🔥', label: 'Огонь' },
+            { key: 'laugh', emoji: '😂', label: 'Смешно' },
+            { key: 'wow', emoji: '🤯', label: 'Шок' },
+            { key: 'love', emoji: '❤️', label: 'Мило' },
+            { key: 'epic', emoji: '⚔️', label: 'Эпик' }
+        ];
+
         const articles = [
             // --- ВСЕЛЕННАЯ ДОБРА ---
             {
@@ -390,6 +474,7 @@
                 bannerLabel: 'Эдем-9 • Орбита Сатурна',
                 title: 'В 3042 году на орбите Сатурна открыли первый межгалактический заповедник обнимашек',
                 date: '29 декабря 3042',
+                baseReactions: { fire: 14, laugh: 5, wow: 19, love: 84, epic: 7 },
                 summary: 'Галактический Совет Гармонии запустил орбитальную станцию «Эдем-9», где пушистые ксено-коты помогают космонавтам восстанавливать силы после дальних экспедиций.',
                 fullText: `
                     <p>В 3042 году человечество окончательно закрыло эпоху межзвездных конфликтов и дефицита ресурсов, направив основные бюджеты Содружества на ментальное здоровье и эмоциональное благополучие всех разумных видов. Главным событием года стал запуск орбитального купола «Эдем-9», дрейфующего в тени колец Сатурна.</p>
@@ -407,6 +492,7 @@
                 bannerLabel: 'Новое Вега • Планета-сад',
                 title: 'Биологи вывели поющие деревья, на ветвях которых вместо шишек растут теплые круассаны',
                 date: '27 декабря 3042',
+                baseReactions: { fire: 22, laugh: 11, wow: 34, love: 61, epic: 4 },
                 summary: 'Уникальные гибридные секвойи реагируют на первые лучи солнца мягкой арфовой мелодией и угощают прохожих свежей выпечкой с шоколадной начинкой.',
                 fullText: `
                     <p>Институт ботаники и кулинарной генетики на планете Новое Вега официально представил плоды десятилетнего проекта «Сладкое Утро». Ученым удалось скрестить ДНК высокогорных гигантских секвой с микроорганизмами, способными синтезировать сложные углеводы и какао-масло прямо из атмосферного азота и солнечного света.</p>
@@ -424,6 +510,7 @@
                 bannerLabel: 'Пояс Астероидов • Турнир',
                 title: 'Роботы-уборщики с Пояса Астероидов выиграли галактический чемпионат по бальным танцам',
                 date: '24 декабря 3042',
+                baseReactions: { fire: 31, laugh: 18, wow: 15, love: 52, epic: 29 },
                 summary: 'Промышленные автоматоны модели «Чистюля-Х» самостоятельно освоили венский вальс, оттачивая синхронность движений в невесомости между сменами.',
                 fullText: `
                     <p>Сенсацией ежегодного Кубка Содружества по искусству на Новой Земле стало выступление дуэта промышленных ремонтных дроидов с шахтерской станции Церера. Изначально модели серии «Чистюля-Х» проектировались исключительно для сбора космического мусора и полировки обшивки грузовых барж.</p>
@@ -443,10 +530,11 @@
                 bannerLabel: 'Cyber-Optics v2.0',
                 title: 'Корпорация «БиоТех» отозвала партию глазных имплантов из-за встроенной рекламы лапши',
                 date: '29 декабря 2077',
+                baseReactions: { fire: 45, laugh: 73, wow: 21, love: 3, epic: 12 },
                 summary: 'Владельцы бюджетной оптики «Око-Lite» жалуются, что при попытке моргнуть перед глазами всплывает 15-секундный ролик уличной закусочной без кнопки пропуска.',
                 fullText: `
                     <p>Массовый цифровой сбой парализовал нижние уровни мегаполиса: хакерская группировка «Неоновые Черви» взломала облачный сервер обновлений прошивки для самых популярных бюджетных глазных имплантов «Око-Lite v2.4». В результате более 40 тысяч горожан оказались заложниками навязчивого маркетинга в собственном зрительном нерве.</p>
-                    <p>При каждом двойном моргании в периферийном зрении пользователей запускается яркий голографический баннер уличной закусочной «Дядюшка Вонг», сопровождаемый громким джинглом прямо в слуховой кодеке. Отключить трансляцию через стандартное меню настроек невозможно — кнопка «Закрыть» требует подписки уровня «Платина».</p>
+                    <p>При каждом двойном моргании в периферийном зрении пользователей запускается яркий голографический баннер уличной закусочной «Дядюшка Вонг», сопровождаемый громким джинглом прямо в слуховой кодек. Отключить трансляцию через стандартное меню настроек невозможно — кнопка «Закрыть» требует подписки уровня «Платина».</p>
                     <blockquote>«Я вчера чуть не врезался в мусоровоз, потому что на самом интересном повороте у меня перед глазами вылезла акция "Два рамена по цене одного"! Рипердок просит 800 кредитов за откат прошивки», — возмущается курьер из промзоны Джек «Вспышка».</blockquote>
                     <p>Представители корпорации «БиоТех» признали уязвимость, но заявили, что бесплатный патч выйдет только в следующем квартале. В качестве временного решения официальная техподдержка порекомендовала клиентам «стараться моргать по очереди каждым глазом».</p>
                 `
@@ -460,6 +548,7 @@
                 bannerLabel: 'Апгрейд «Бариста-Про»',
                 title: 'Уличные наемники массово меняют боевые клинки в руках на встроенные кофемашины',
                 date: '26 декабря 2077',
+                baseReactions: { fire: 64, laugh: 48, wow: 19, love: 15, epic: 27 },
                 summary: 'Новый кибер-модуль «Эспрессо-Мк4» позволяет сварить двойной ристретто за 8 секунд, используя избыточное тепло от разгона нейропроцессора.',
                 fullText: `
                     <p>Рынок нелегальных модификаций в Найт-Сити переживает неожиданную революцию: вместо привычных выдвижных клинков и плазменных резаков наемники и телохранители массово устанавливают в предплечья титановые бойлеры высокого давления. Автором разработки стал бывший инженер-теплотехник по кличке Кулибин из доков.</p>
@@ -477,6 +566,7 @@
                 bannerLabel: 'Сбой нейро-чипа',
                 title: 'Хакер по ошибке загрузил в нейрочип поваренную книгу XIX века вместо кодов доступа к банку',
                 date: '22 декабря 2077',
+                baseReactions: { fire: 29, laugh: 88, wow: 14, love: 9, epic: 11 },
                 summary: 'Вместо взлома хранилища мегакорпорации нетраннер заперся в серверной и до утра запекал рябчиков в сметане по старинным рецептам.',
                 fullText: `
                     <p>Крупнейшее ограбление года в центральном секторе сорвалось из-за халатности перекупщиков на черном рынке носителей данных. Известный в узких кругах нетраннер под псевдонимом ZeroCool приобрел редкий крипто-чип, который должен был содержать ключи шифрования от главного терминала «Арасака-Банка».</p>
@@ -496,6 +586,7 @@
                 bannerLabel: 'Вайтран • Тамриэль',
                 title: 'Стража Вайтрана официально запретила кричать «Фус Ро Да» в черте города после инцидента на рынке',
                 date: '29 Эры Солнца, 4Э 201',
+                baseReactions: { fire: 58, laugh: 92, wow: 17, love: 8, epic: 65 },
                 summary: 'Ярл Балгруф подписал строгий указ после того, как неизвестный путник случайно сдул с прилавка триста головок эйдарского сыра и повозку с капустой.',
                 fullText: `
                     <p>Гильдия торговцев Вайтрана наконец добилась от властей принятия жестких мер против обладателей древнего драконьего дара. Согласно новому указу, подписанному ярлом Балгруфом Старшим, любое применение ту’ума в пределах городских стен приравнивается к нарушению общественного порядка и карается штрафом в 1000 септимов.</p>
@@ -513,6 +604,7 @@
                 bannerLabel: 'Ветреный Пик • Забастовка',
                 title: 'Драугры Ветреного Пика объявили забастовку и требуют оплаты за охрану древних сундуков',
                 date: '25 Эры Солнца, 4Э 201',
+                baseReactions: { fire: 41, laugh: 79, wow: 23, love: 6, epic: 54 },
                 summary: 'Древние норды отказались вылезать из каменных саркофагов, заявив, что охранять три септима, льняную ткань и ржавый кинжал им больше невыгодно.',
                 fullText: `
                     <p>Искатели приключений, отправившиеся на этой неделе зачищать знаменитый нордский курган Ветреный Пик, столкнулись с беспрецедентным явлением. Вместо привычного града древних стрел у входа в главный зал путников встретила аккуратно вырезанная на бересте табличка с надписью «Курган закрыт на переучет».</p>
@@ -530,6 +622,7 @@
                 bannerLabel: 'Высокий Хротгар • Сервис',
                 title: 'Ледяной тролль с 7000 ступеней открыл платные курсы альпинизма для неопытных путников',
                 date: '20 Эры Солнца, 4Э 201',
+                baseReactions: { fire: 37, laugh: 66, wow: 18, love: 33, epic: 49 },
                 summary: 'Вместо нападения на паломников свирепый монстр теперь проверяет наличие теплых сапог и за умеренную плату подсаживает на скользкие уступы.',
                 fullText: `
                     <p>Знаменитое паломничество к монастырю Седобородых на вершине Глотки Мира стало заметно безопаснее, но теперь требует солидных финансовых вложений. Снежный тролль, долгие годы считавшийся главной угрозой на полпути к Высокому Хротгару, неожиданно сменил род деятельности и легализовал свой бизнес.</p>
@@ -548,9 +641,11 @@
         });
 
         const heroArticle = {
+            id: 'hero',
             categoryName: 'Эксклюзив мультивселенной',
             bannerClass: 'bg-hero',
             emoji: '🌀🌌⚔️',
+            baseReactions: { fire: 112, laugh: 44, wow: 68, love: 59, epic: 95 },
             title: 'Межпространственный портал объединил три мира: от солнечного будущего до заснеженного Вайтрана',
             date: '29 декабря 2026',
             fullText: `
@@ -561,10 +656,40 @@
             `
         };
 
+        // Загрузка сохраненных реакций пользователя из localStorage
+        let userVotes = JSON.parse(localStorage.getItem('funnews_votes') || '{}');
+        let currentFilter = 'all';
+        let currentModalId = null;
+
+        function getArticleCounts(article) {
+            const counts = { ...article.baseReactions };
+            const userChoice = userVotes[article.id];
+            if (userChoice && counts[userChoice] !== undefined) {
+                counts[userChoice] += 1;
+            }
+            return counts;
+        }
+
+        function getCardPreviewHtml(article) {
+            const counts = getArticleCounts(article);
+            const total = Object.values(counts).reduce((sum, val) => sum + val, 0);
+            
+            // Находим топ-3 самых популярных смайлика
+            const topEmojis = REACTION_TYPES
+                .map(r => ({ emoji: r.emoji, count: counts[r.key] }))
+                .sort((a, b) => b.count - a.count)
+                .slice(0, 3)
+                .map(r => r.emoji)
+                .join('');
+
+            return `<div class="card-reactions-preview" onclick="openModal(${article.id})" title="Реакции читателей">${topEmojis} <span>${total}</span></div>`;
+        }
+
         const container = document.getElementById('news-container');
         const filterButtons = document.querySelectorAll('#filters button');
 
-        function renderNews(filter = 'all') {
+        function renderNews(filter = currentFilter) {
+            currentFilter = filter;
             container.innerHTML = '';
             const filtered = filter === 'all' ? articles : articles.filter(a => a.category === filter);
 
@@ -586,7 +711,10 @@
                         </div>
                         <h2>${article.title}</h2>
                         <p>${article.summary}</p>
-                        <button class="read-more" onclick="openModal(${article.id})">Читать полностью &rarr;</button>
+                        <div class="card-footer">
+                            <button class="read-more" onclick="openModal(${article.id})">Читать полностью &rarr;</button>
+                            ${getCardPreviewHtml(article)}
+                        </div>
                     </div>
                 `;
                 container.appendChild(card);
@@ -603,7 +731,41 @@
 
         const modal = document.getElementById('article-modal');
 
+        function renderModalReactions(article) {
+            const box = document.getElementById('modal-reactions');
+            const counts = getArticleCounts(article);
+            const selectedKey = userVotes[article.id];
+
+            box.innerHTML = REACTION_TYPES.map(r => {
+                const isSelected = selectedKey === r.key ? 'selected' : '';
+                return `
+                    <button class="reaction-btn ${isSelected}" onclick="toggleReaction('${article.id}', '${r.key}')">
+                        <span class="r-emoji">${r.emoji}</span>
+                        <span>${r.label}</span>
+                        <span>${counts[r.key]}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleReaction(articleId, reactionKey) {
+            const key = String(articleId);
+            if (userVotes[key] === reactionKey) {
+                delete userVotes[key]; // Повторный клик снимает реакцию
+            } else {
+                userVotes[key] = reactionKey; // Ставит или переключает реакцию
+            }
+            localStorage.setItem('funnews_votes', JSON.stringify(userVotes));
+
+            const data = key === 'hero' ? heroArticle : articles.find(a => String(a.id) === key);
+            if (data) {
+                renderModalReactions(data);
+                renderNews(currentFilter);
+            }
+        }
+
         function openModal(id) {
+            currentModalId = id;
             const data = id === 'hero' ? heroArticle : articles.find(a => a.id === id);
             if (!data) return;
 
@@ -626,11 +788,13 @@
             }
             
             document.getElementById('modal-text').innerHTML = data.fullText;
+            renderModalReactions(data);
             modal.style.display = 'flex';
         }
 
         function closeModal() {
             modal.style.display = 'none';
+            currentModalId = null;
         }
 
         window.onclick = function(event) {
