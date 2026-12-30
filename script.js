@@ -518,10 +518,33 @@ const heroArticle = {
     bannerClass: 'bg-hero',
     emoji: '🌀🌌⚔️',
     baseReactions: { fire: 112, laugh: 44, wow: 68, love: 59, epic: 95 },
-    title: 'Межпространственный портал объединил три мира: от солнечного будущего до заснеженного Вайтрана',
-    date: '29 декабря 2026',
-    fullText: '<p>Редакция FunNews запустила прямую трансляцию сразу из трех реальностей: Вселенной Добра, Найт-Сити и Скайрима.</p><p>Используйте меню сверху или виджет погоды, чтобы переключаться между мирами и оставлять реакции.</p>'
+    date: '30 декабря 2026',
+    translations: {
+        ru: {
+            badge: 'Эксклюзив мультивселенной',
+            title: 'Межпространственный портал объединил четыре мира: от солнечного будущего до таинственного Хьёрварда',
+            subtitle: 'Специальный выпуск новостей из далёкого будущего, неоновых мегаполисов, провинций Тамриэля и земель Упорядоченного.',
+            btn: 'Читать полностью',
+            fullText: '<p>Редакция FunNews запустила прямую трансляцию сразу из четырёх реальностей: Вселенной Добра (Эдем-9), неонового Найт-Сити, заснеженного Скайрима и магического Хьёрварда.</p><p>Используйте меню сверху или метео-сводку, чтобы переключаться между мирами, слушать тематический эфир и оставлять реакции.</p>'
+        },
+        en: {
+            badge: 'Multiverse Exclusive',
+            title: 'Interdimensional Portal Unites Four Worlds: From Sunny Future to Mysterious Hjorward',
+            subtitle: 'Special broadcast from distant orbital sanctuaries, neon megacities, Skyrim provinces, and the Ordered Universe.',
+            btn: 'Read Full Story',
+            fullText: '<p>FunNews has launched a live feed across four realities: the Universe of Kindness (Eden-9), neon Night City, snowy Skyrim, and magical Hjorward.</p><p>Use the top bar or weather widget to switch worlds, tune into ambient streams, and leave reactions.</p>'
+        },
+        lore: {
+            langLabel: 'Хроника Портала',
+            badge: '🌀 NEXUS QUATTUOR MUNDORUM',
+            title: '🌀 Porta-Astralis Quattuor Mundos Coniunxit: Eden-9, Night City, Skyrim & Hjorward! ⚔️',
+            subtitle: 'Lumina Sol-Pax, Chrome-2077, Dovah-Thu’um et Magia Vera Universi Ordinati in uno portali!',
+            btn: 'Aperire Chronica',
+            fullText: '<p><em>[Перехват Межпространственного Маяка]:</em></p><p><strong>«QUATTUOR MUNDI IN UNO!»</strong> Редакция FunNews объединила потоки связи Эдема-9, Найт-Сити, Вайтрана и Восточного Хьёрварда в единый информационный узел.</p><p>Переключайте миры, слушайте музыку реальностей и изучайте хроники!</p>'
+        }
+    }
 };
+
 
 const weatherForecasts = {
     kindness: [
