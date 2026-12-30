@@ -972,7 +972,7 @@ const ARCHIVE_COLLECTIONS = {
     kindness: 'ambient-space-music-hd',
     skyrim: '53-skyrim-atmospheres',
     cyberpunk: 'cyberpunk-albums',
-	hjorward: 'epic-fantasy-music'
+	hjorward: 'lp_in-a-medieval-garden-instrumental-and-voca_stanley-buetens-lute-ensemble'
 };
 
 const playlistCache = {};
