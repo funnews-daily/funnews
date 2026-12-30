@@ -202,7 +202,7 @@ const articles = [
                 langLabel: 'Довазул (Язык драконов)',
                 title: '🐉 FUS RO DAH! Jarl Balgruuf Dovah-Thu’um Whiterun Krosis 🧀',
                 summary: 'Dovahkiin Thu’um-sneeze Belethor Eidar-cheese Dragonsreach-vol! 1000 Septim-maar!',
-                fullText: '<p><em>[Указ на языке Довазул, прибитый к воротам Вайтрана]:</em></p><p><strong>«FUS RO DAH — KROSIS!»</strong> Dovahkiin Thu’um in Whiterun-heim запрещён по воле Jarl Balgruuf!</p><blockquote>«Drem Yol Lok! Три сотни Eidar-сыра улетели в небо над Dragonsreach!» — кричал торговец Белетор.</blockquote>'
+                fullText: '<p><em>[Dovah-Zul Edictum // Whiterun-Heim]:</em></p><p><strong>«FUS RO DAH — KROSIS!»</strong> Dovahkiin Thu’um in Whiterun-heim obran-maar per voluntatem Jarl Balgruuf!</p><p>Unus Dovahkiin in foro sternutavit, et omnes trecenti rotae Eidar-casei usque ad Dragonsreach volaverunt.</p><blockquote>«Drem Yol Lok! Decem annos hanc collectionem Eidar-casei collegi, et nunc in tecto Joor-Belethor iacet!» — clamavit mercator Belethor.</blockquote><p>Nunc omnis clamor Thu’um intra moenia mille Septim-aurum constat.</p>'
             }
         }
     },
@@ -229,8 +229,8 @@ const articles = [
             lore: {
                 langLabel: 'Древний Нордский',
                 title: '💀 Sovngarde-Krosis! Draugr Bleak-Falls-Barrow Septim-Maar 📜',
-                summary: 'Dovah-undead sarcophagus-drem! Три септима и железный кинжал — krosis-плата за охрану урн!',
-                fullText: '<p><em>[Руническая табличка у входа в Ветреный Пик]:</em></p><p><strong>«UNSLAAD KROSIS!»</strong> Древние воины Исграмора закрыли залы головоломок до пополнения сундуков.</p><blockquote>«Ловить Yol-Toor-Shul за три септима и льняную ткань — не по чести нордов!» — рычал Драугр-Палач.</blockquote>'
+                summary: 'Dovah-undead sarcophagus-drem! Tres Septim-aurum et ferrum-gladius — krosis-tributum!',
+                fullText: '<p><em>[Runa-Tabula // Bleak-Falls-Barrow]:</em></p><p><strong>«UNSLAAD KROSIS!»</strong> Antiqui bellatores Ysgramor portas cryptae clauserunt donec thesauri auro impleantur.</p><p>Collegium Draugrorum nuntiavit tres Septim-nummos et rubiginosum pugionem ferreum non dignos esse custodibus Sovngarde.</p><blockquote>«Excipere Yol-Toor-Shul magorum pro tribus nummis et panno lineo — non est honor Nordorum!» — rugiit Draugr-Scourge.</blockquote>'
             }
         }
     },
@@ -257,8 +257,8 @@ const articles = [
             lore: {
                 langLabel: 'Рёв Высокого Хротгара',
                 title: '🦍 Strunmah-Troll 7000 Steps: Gold-Septim High-Hrothgar Guide ❄️',
-                summary: 'Iiz-Slen-Nus! Тролль Седобородых берёт 50 септимов и окорок оленины за подъём к Высокому Хротгару!',
-                fullText: '<p><em>[Записка паломника из Айварстеда]:</em></p><p>На полпути к <strong>High Hrothgar</strong> снежный зверь поставил костёр и табличку «50 Septims». Проверил сапоги и подсадил на уступ.</p><blockquote>«Грр-вульд! Нет тёплых сапог — сиди у костра!» — прорычал проводник.</blockquote>'
+                summary: 'Iiz-Slen-Nus! Troll-Strunmah quinquaginta Septim et venison pro ascensu ad High-Hrothgar capit!',
+                fullText: '<p><em>[Scriptum Peregrini // Ivarstead-Heim]:</em></p><p>In medio itinere ad <strong>High Hrothgar</strong> bestia nivea ignem accendit et tabulam «50 Septims» posuit.</p><p>Pro duobus frustis carnis cervinae semitas nive purgat et spectra glacialia fugat.</p><blockquote>«Grr-Wuld! Sine calceis calidis ad ignem sede, Joor-viator!» — rugiit dux montanus.</blockquote>'
             }
         }
     },
@@ -369,8 +369,8 @@ const articles = [
             lore: {
                 langLabel: 'Высокое Наречие Магов',
                 title: '🧙‍♂️ Hedin & Rakoth: Arcanum-Ordo contra Iuvenes Deos ⚡',
-                summary: 'Magia Vera in Hjorward! Курсы обращения с Силой Упорядоченного и защита от взора Орлангура!',
-                fullText: '<p><em>[Свиток Высокого Наречия Магов // Восточный Хьёрвард]:</em></p><p><strong>«ORDO ET TENEBRIS!»</strong> Истинные Маги открыли врата знания для смертных адептов Срединного Мира, дабы прекратить хаотичные взрывы башен по всему континенту.</p><p>Три дня посвящения в тайны Межреальности, искусство плетения защитных сфер и укрощения стихий без пробуждения гнева Молодых Богов.</p><blockquote>«Не тревожь Великого Дракона Орлангура без веской причины и держи посох сухим перед шагом в Тьму!» — начертал Хедин на вратах академии.</blockquote><p>Каждый прошедший испытание получит печать Истинной Магии и право прохода через горные заставы Восточного Хьёрварда.</p>'
+                summary: 'Magia Vera in Hjorward! Schola Vis Ordinatae et protectio ab oculo Orlanguri!',
+                fullText: '<p><em>[Свиток Высокого Наречия Магов // Восточный Хьёрвард]:</em></p><p><strong>«ORDO ET TENEBRIS!»</strong> Magi Veri Hedin et Rakoth portas scientiae pro adeptis Medii Mundi aperuerunt, ne turres eorum in crateres vertantur.</p><p>Per tres dies discipuli artem sphaerarum defensivarum et invocationem legionum Inter-Realitatis sine ira Iuvenum Deorum discent.</p><blockquote>«Lex prima iuvenis magi: numquam cum Spiritu Scientiae Orlanguro ieiunus disputa et numquam in calceis vilibus in Rima ingredere!» — scripsit Hedin in portis academiae.</blockquote><p>Qui examen sine damno mentis superaverint, diploma ignifugum et baculum eboni accipient.</p>'
             }
         }
     },
@@ -397,8 +397,8 @@ const articles = [
             lore: {
                 langLabel: 'Высокое Наречие Магов',
                 title: '🐉 Orlangur-Draco: Ordo-Tabula pro Quaestionibus Mundi 📚',
-                summary: 'Spiritus Scientiae устал от пустых вопросов смертных — приём у Золотого Дракона строго по рунным талонам!',
-                fullText: '<p><em>[Знамение Золотого Дракона Упорядоченного]:</em></p><p><strong>«SCIENTIA EST POTESTAS!»</strong> У врат Пещеры Познания воздвигнут рунный столп порядка. Всякий смертный обязан взять знак очереди и ожидать зова в тишине.</p><p>Запрещено тревожить бессмертный взор Орлангура вопросами о пропавших козах, зарытых горшках и любовных приворотах.</p><blockquote>«Только истинные загадки Упорядоченного достойны моего ответа! С девяти до полудня — и ни минутой позже!» — прогремел Золотой Дракон.</blockquote>'
+                summary: 'Spiritus Scientiae fessus est quaestionibus mortalium — aditus ad Aureum Draconem per signa runica!',
+                fullText: '<p><em>[Знамение Золотого Дракона Упорядоченного]:</em></p><p><strong>«SCIENTIA EST POTESTAS!»</strong> Ante cavernas Magni Aurei Draconis Orlanguri obeliscus runicus erectus est, qui numeros ordinis peregrinis distribuit.</p><p>Prohibetur immortalem obtutum Spiritus Scientiae quaestionibus de clavibus cellarii aut capris amissis turbare.</p><blockquote>«Ego sum Spiritus Scientiae Universi Ordinati, non officina rerum amissarum! Quaestiones ab hora nona usque ad meridiem accipio!» — tonuit Orlangur, nivem de montibus movens.</blockquote>'
             }
         }
     },
@@ -425,8 +425,8 @@ const articles = [
             lore: {
                 langLabel: 'Рунное наречие кланов',
                 title: '🪓 Khazad-Hjorward: Runa-Ignis in Poculo Cervisiae 🍺',
-                summary: 'Кузнецы Западного Хьёрварда вплавили огненный рубин в кружки — эль остаётся горячим даже в снегах!',
-                fullText: '<p><em>[Клеймо Подгорных Кланов Хьёрварда]:</em></p><p><strong>«IGNIS ET FERRUM!»</strong> Двойное дно из гномьей стали с осколком огненного рубина хранит жар очага три дня и три ночи в любой метели.</p><p>На перевёрнутом дне можно жарить мясо в походе и топить лёд на перевалах Западного Хьёрварда.</p><blockquote>«Ни капли холодного эля на привале, пока горят горны подгорных кланов!» — девиз мастеров-руноделов.</blockquote>'
+                summary: 'Fabri Occidentalis Hjorward rubinum ignis in pocula inclusere — cervisia calida in omni nive!',
+                fullText: '<p><em>[Клеймо Подгорных Кланов Хьёрварда]:</em></p><p><strong>«IGNIS ET FERRUM!»</strong> Magistri-fabri clanuum subterraneorum poculum ferreum «Focus in Manu» pro longis itineribus hiemalibus creaverunt.</p><p>In fundo duplici fragmentum rubini ignis cum runa caloris aeterni inclusum est, quod cervisiam per tres dies calidam servat et nivem in castris liquescit.</p><blockquote>«Verus bellator numquam cervisiam glacialem in castris bibere debet!» — proclamavit magister runarum Thorin Ironbeard.</blockquote>'
             }
         }
     },
@@ -453,8 +453,8 @@ const articles = [
             lore: {
                 langLabel: 'Высокое Наречие Магов',
                 title: '🎄 Pax Hrofti: Solstitium Hiemis in Omni Hjorward 🗡️',
-                summary: 'Одноглазый Хрофт объявил перемирие во всём Упорядоченном — боевая магия под запретом до рассвета!',
-                fullText: '<p><em>[Песнь Зимнего Солнцеворота // Хьёрвард]:</em></p><p><strong>«PAX IN ORDO ET GLORIA!»</strong> Древний одноглазый странник Хрофт примирил воинов Молодых Богов и магов за общим праздничным столом у костров Срединного Мира.</p><p>Боевые заклятия и клинки запечатаны до рассвета, а в тавернах льётся пряный медовый сбитень.</p><blockquote>«Сегодня клинки спят в ножнах, а кубки полны горячего мёда во славу нового цикла!» — провозгласил Хрофт.</blockquote>'
+                summary: 'Unoculus Hroft indutias per totum Universum Ordinatum edixit — magia bellica vetita usque ad auroram!',
+                fullText: '<p><em>[Песнь Зимнего Солнцеворота // Хьёрвард]:</em></p><p><strong>«PAX IN ORDO ET GLORIA!»</strong> Antiquus viator unoculus Hroft, qui tempora ante casum Veterum Deorum meminit, magnas indutias festivas per Orientem et Occidentem Hjorward sanxit.</p><p>Per tres dies Solstitii Hiemis legiones Iuvenum Deorum et adepti Magiae Verae gladios incantatos deposuerunt et ignes centum metrorum accenderunt.</p><blockquote>«Semel in anno etiam in severo Universo Ordinato baculos bellicos deponere et vicinos salutare possumus!» — subrisit Hroft, cornu mulsi melliti tollens.</blockquote>'
             }
         }
     }
