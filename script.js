@@ -450,6 +450,8 @@ if (shared) openModal(shared === 'hero' ? 'hero' : Number(shared));
 })();
 // --- РАДИО МУЛЬТИВСЕЛЕННОЙ (Авто-плейлисты с Internet Archive + резервный звук) ---
 const ARCHIVE_COLLECTIONS = {
+	all: 'ambientforfilm',
+    kindness: 'ambient-space-music-hd',
     skyrim: '53-skyrim-atmospheres',
     cyberpunk: 'cyberpunk-albums'
 };
