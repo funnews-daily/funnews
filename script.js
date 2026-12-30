@@ -721,14 +721,9 @@ function updateTicker() {
 }
 
 function initUI() {
-    document.getElementById('hero-section').innerHTML = `
-        <span class="badge">${heroArticle.categoryName}</span>
-        <h1>${heroArticle.title}</h1>
-        <p>Специальный выпуск новостей из далекого будущего, неоновых мегаполисов и провинций Тамриэля.</p>
-        <button class="btn" onclick="openModal('hero')">Читать полностью</button>
-    `;
+    updateHero();
+    updateTicker();
 
-	updateTicker();
 
     const savedTheme = localStorage.getItem('funnews_theme');
     const hour = new Date().getHours();
