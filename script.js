@@ -1,5 +1,5 @@
 const IMAGE_EXT = 'jpg';
-const SITE_VERSION = 'v1.4.1';
+const SITE_VERSION = 'v1.4.2';
 
 const REACTION_TYPES = [
     { key: 'fire', emoji: '🔥', label: 'Огонь' },
@@ -366,6 +366,7 @@ function getArticleText(article) {
 function setLanguageMode(mode) {
     currentLang = mode;
     localStorage.setItem('funnews_lang', mode);
+	updateTicker();
     renderNews();
     if (currentModalId && document.getElementById('article-modal').style.display === 'flex') {
         openModal(currentModalId);
@@ -430,6 +431,13 @@ let currentFilter = 'all';
 let currentModalId = null;
 let weatherIdx = 0;
 
+function updateTicker() {
+    document.getElementById('ticker-list').innerHTML = [12, 11, 10, 7].map(id => {
+        const item = articles.find(a => a.id === id);
+        return `<span class="ticker-item" onclick="openModal(${item.id})">⚡ ${getArticleText(item).title}</span>`;
+    }).join('');
+}
+
 function initUI() {
     document.getElementById('hero-section').innerHTML = `
         <span class="badge">${heroArticle.categoryName}</span>
@@ -438,10 +446,7 @@ function initUI() {
         <button class="btn" onclick="openModal('hero')">Читать полностью</button>
     `;
 
-    document.getElementById('ticker-list').innerHTML = [12, 11, 10, 7].map(id => {
-        const item = articles.find(a => a.id === id);
-        return `<span class="ticker-item" onclick="openModal(${item.id})">⚡ ${getArticleText(item).title}</span>`;
-    }).join('');
+	updateTicker();
 
     const savedTheme = localStorage.getItem('funnews_theme');
     const hour = new Date().getHours();
