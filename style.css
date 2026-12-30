@@ -465,4 +465,38 @@ footer { background: var(--bg-header); color: #a4b0be; text-align: center; paddi
 .ad-btn:hover {
     transform: scale(1.04);
 }
+/* Карточка QR-кода поддержки проекта */
+.donate-box {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.qr-frame {
+    display: inline-block;
+    background: #ffffff;
+    padding: 14px;
+    border-radius: 16px;
+    border: 3px solid var(--primary);
+    box-shadow: 0 10px 25px rgba(255, 71, 87, 0.25);
+    margin: 18px 0;
+    transition: transform 0.2s;
+}
+
+.qr-frame:hover {
+    transform: scale(1.03);
+}
+
+.qr-frame img {
+    width: 210px;
+    height: 210px;
+    display: block;
+}
+
+.donate-actions {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
 

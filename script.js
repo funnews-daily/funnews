@@ -961,6 +961,61 @@ const footerText = document.querySelector('footer p');
 if (footerText) {
     footerText.innerHTML += ` &bull; <span style="opacity: 0.7; font-size: 0.85rem;">Версия ${SITE_VERSION}</span>`;
 }
+// --- ОКНО ПОДДЕРЖКИ ПРОЕКТА (BOOSTY + QR) ---
+function openDonateModal() {
+    const boostyUrl = 'https://boosty.to' + '/funnews/donate?qr=true';
+
+    const texts = {
+        ru: {
+            cat: 'Маяк Мультивселенной',
+            title: '☕ Поддержать развитие FunNews',
+            date: 'Топливо для межпространственных шаттлов',
+            desc: 'Если вам нравятся сводки из Вселенной Добра, Найт-Сити и Скайрима, вы можете угостить редакцию кофе или поддержать покупку собственного домена!',
+            btn: '🚀 Перейти на Boosty',
+            hint: 'С компьютера наведите камеру телефона на QR-код, а со смартфона просто нажмите кнопку выше'
+        },
+        en: {
+            cat: 'Multiverse Beacon',
+            title: '☕ Support FunNews Development',
+            date: 'Fuel for Interdimensional Shuttles',
+            desc: 'Enjoying dispatches from Eden-9, Night City, and Skyrim? Buy our editorial crew a coffee or help fund a custom domain!',
+            btn: '🚀 Open Boosty Page',
+            hint: 'Scan the QR code with your phone camera, or tap the button above on mobile'
+        },
+        lore: {
+            cat: 'Fons Lucis & Eddies & Septims',
+            title: '☕ Donum pro FunNews Portali 🚀',
+            date: 'Astra-Fuel • Cyber-Eddies • Dovah-Gold',
+            desc: 'Sol-Pax, Night City chooms & Whiterun Jarl gratias agunt! Supporta portalem cum Boosty-codice:',
+            btn: '⚡ Boosty-Portal',
+            hint: 'Scan QR-rune aut preme button supra!'
+        }
+    };
+
+    const t = texts[currentLang] || texts['ru'];
+
+    document.getElementById('modal-cat').innerText = t.cat;
+    document.getElementById('modal-title').innerText = t.title;
+    document.getElementById('modal-date').innerText = t.date;
+    document.getElementById('reading-progress').style.width = '100%';
+    document.getElementById('modal-media').innerHTML = '';
+
+    document.getElementById('modal-text').innerHTML = `
+        <div class="donate-box">
+            <p>${t.desc}</p>
+            <div class="qr-frame">
+                <img src="donate-qr.png" alt="QR-код Boosty FunNews">
+            </div>
+            <div class="donate-actions">
+                <a href="${boostyUrl}" target="_blank" rel="noopener" class="btn" style="text-decoration: none;">${t.btn}</a>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 14px;">${t.hint}</p>
+        </div>
+    `;
+    document.getElementById('modal-reactions').innerHTML = '';
+    document.getElementById('article-modal').style.display = 'flex';
+    document.getElementById('modal-scroll-area').scrollTop = 0;
+}
 
 
 
