@@ -346,7 +346,7 @@ const articles = [
             }
         }
     },
-	{
+    {
         id: 13,
         category: 'hjorward',
         categoryName: 'Хьёрвард',
@@ -359,18 +359,18 @@ const articles = [
             ru: {
                 title: 'Истинные Маги Хедин и Ракот открыли платные курсы по свержению Молодых Богов за три выходных',
                 summary: 'В программе экспресс-семинара: основы некромантии для чайников, защита от гнева Орлангура и правильный подбор доспехов.',
-                fullText: '<p>На границе Восточного Хьёрварда открылась выездная академия магии под руководством Истинных Магов Хедина и Ракота.</p><p>Слушателям обещают за три дня объяснить, как не запутаться в потоках Силы Упорядоченного и не превратить собственную башню в кратер.</p><blockquote>«Главное правило юного мага — никогда не спорить с Духом Познания Орлангуром на голодный желудок», — подчеркнул в вводной лекции Хедин.</blockquote>'
+                fullText: '<p>На границе Восточного Хьёрварда, прямо у подножия древних базальтовых скал, открылась выездная академия магии под личным руководством Истинных Магов Хедина и Ракота.</p><p>Поводом для запуска курсов стал резкий наплыв самоучек из Срединного Мира, которые пытаются черпать Силу Упорядоченного по сомнительным свиткам из придорожных таверн и регулярно превращают свои башни в дымящиеся кратеры.</p><p>Программа интенсивного трёхдневного курса разделена на три блока: в пятницу слушателям объясняют разницу между Тьмой и Неназываемым, в субботу учат ставить щиты от карающих молний Молодых Богов, а в воскресенье проводят практический зачёт по безопасному призыву легионов из Межреальности.</p><blockquote>«Главное правило юного мага — никогда не спорить с Духом Познания Орлангуром на голодный желудок и не пытаться сэкономить на зачарованных сапогах перед походом в Разлом», — подчеркнул в вводной лекции Хедин.</blockquote><p>Выпускникам, сдавшим экзамен без потери конечностей и рассудка, выдают именной диплом на огнеупорном пергаменте, базовый посох из чёрного дерева и скидочный купон на посещение кузниц Подгорных Кланов.</p>'
             },
             en: {
                 title: 'True Mages Hedin and Rakoth Launch Weekend Crash Course on Overthrowing Young Gods',
                 summary: 'Syllabus includes Necromancy for Beginners, shielding from Orlangur’s wrath, and proper armor fitting.',
-                fullText: '<p>A pop-up magic academy led by True Mages Hedin and Rakoth has opened on the borders of Eastern Hjorward.</p><p>Students are promised a three-day breakdown on channeling the Ordered Universe’s magic without turning their tower into a crater.</p><blockquote>"Rule number one for any young mage: never argue with Orlangur, the Spirit of Knowledge, on an empty stomach," Hedin noted.</blockquote>'
+                fullText: '<p>On the border of Eastern Hjorward, right at the foot of ancient basalt cliffs, a pop-up magic academy has opened under the personal guidance of True Mages Hedin and Rakoth.</p><p>The initiative was sparked by a surge of self-taught sorcerers from the Middle World who channel the Ordered Universe’s magic using shady tavern scrolls and routinely turn their towers into smoking craters.</p><p>The intensive three-day syllabus is split into three modules: Friday covers the difference between Darkness and the Nameless, Saturday teaches shielding against the Young Gods’ lightning, and Sunday features a live drill on safely summoning legions from the Inter-Reality.</p><blockquote>"Rule number one for any young mage: never argue with Orlangur, the Spirit of Knowledge, on an empty stomach, and never cheap out on enchanted boots before entering a Rift," Hedin stressed in his opening lecture.</blockquote><p>Graduates who pass the final exam with all limbs and sanity intact receive a fireproof parchment diploma, a starter ebony staff, and a discount voucher for the Subterranean Clans’ forges.</p>'
             },
             lore: {
                 langLabel: 'Высокое Наречие Магов',
                 title: '🧙‍♂️ Hedin & Rakoth: Arcanum-Ordo contra Iuvenes Deos ⚡',
                 summary: 'Magia Vera in Hjorward! Курсы обращения с Силой Упорядоченного и защита от взора Орлангура!',
-                fullText: '<p><em>[Свиток Высокого Наречия Магов // Восточный Хьёрвард]:</em></p><p><strong>«ORDO ET TENEBRIS!»</strong> Истинные Маги открыли врата знания для смертных магов Срединного Мира.</p><blockquote>«Не тревожь Великого Дракона Орлангура без веской причины!» — начертал Хедин.</blockquote>'
+                fullText: '<p><em>[Свиток Высокого Наречия Магов // Восточный Хьёрвард]:</em></p><p><strong>«ORDO ET TENEBRIS!»</strong> Истинные Маги открыли врата знания для смертных адептов Срединного Мира, дабы прекратить хаотичные взрывы башен по всему континенту.</p><p>Три дня посвящения в тайны Межреальности, искусство плетения защитных сфер и укрощения стихий без пробуждения гнева Молодых Богов.</p><blockquote>«Не тревожь Великого Дракона Орлангура без веской причины и держи посох сухим перед шагом в Тьму!» — начертал Хедин на вратах академии.</blockquote><p>Каждый прошедший испытание получит печать Истинной Магии и право прохода через горные заставы Восточного Хьёрварда.</p>'
             }
         }
     },
@@ -387,18 +387,18 @@ const articles = [
             ru: {
                 title: 'Дух Познания Орлангур ввёл электронную очередь для путников, желающих задать философский вопрос',
                 summary: 'Золотой дракон устал от круглосуточных паломников и теперь отвечает только по предварительной записи через рунный камень.',
-                fullText: '<p>У входа в чертоги Великого Золотого Дракона Орлангура установили зачарованный обелиск с выдачей номерков.</p><p>По словам хранителей, половина посетителей приходила не за тайнами мироздания, а чтобы спросить, где они оставили ключи от погреба.</p><blockquote>«Я Дух Познания Упорядоченного, а не бюро находок! Вопросы принимаю строго с девяти до полудня», — прогремел Орлангур.</blockquote>'
+                fullText: '<p>У входа в неприступные горные чертоги Великого Золотого Дракона Орлангура установили массивный зачарованный обелиск, выдающий светящиеся рунные номерки.</p><p>По словам хранителей древнего святилища, в последнее время поток паломников вырос настолько, что дракон не успевал даже вздремнуть на своих сокровищах, а девять из десяти вопросов касались бытовых мелочей.</p><p>Вместо загадок устройства Упорядоченного и природы времени искатели приключений спрашивали у бессмертного Духа Познания, где они оставили ключи от погреба, стоит ли брать ипотеку на хутор под Ардариком и как вывести пятна от эля с плаща.</p><blockquote>«Я Дух Познания Упорядоченного, хранитель всех тайн прошлого и грядущего, а не придорожное бюро находок! Вопросы принимаю строго с девяти до полудня и не более одного свитка в руки», — прогремел Орлангур так, что с соседних вершин сошла лавина.</blockquote><p>Для тех, кто не хочет стоять в общей очереди на морозе, у подножия горы открыли платную лавку с травяным чаем и справочником «100 самых частых ответов Орлангура», составленным его помощниками.</p>'
             },
             en: {
                 title: 'Orlangur, Spirit of Knowledge, Introduces Ticket Queue for Pilgrims with Philosophical Questions',
                 summary: 'The Golden Dragon grew tired of 24/7 visitors and now answers riddles strictly by rune-stone appointment.',
-                fullText: '<p>An enchanted obelisk dispensing queue numbers has been erected outside the caverns of the Great Golden Dragon Orlangur.</p><p>Keepers report half of the pilgrims came not for cosmic truths, but to ask where they left their cellar keys.</p><blockquote>"I am the Spirit of Knowledge of the Ordered Universe, not a lost-and-found! Inquiries taken 9 AM to noon only," Orlangur thundered.</blockquote>'
+                fullText: '<p>Outside the mountain caverns of the Great Golden Dragon Orlangur, keepers have erected a massive enchanted obelisk dispensing glowing rune-stone queue numbers.</p><p>According to sanctuary wardens, pilgrim traffic had grown so relentless that the dragon couldn’t even nap on his hoard, and nine out of ten questions were trivial domestic complaints.</p><p>Instead of asking about the nature of the Ordered Universe or the flow of time, travelers asked the immortal Spirit of Knowledge where they left their cellar keys, whether to buy a farmstead near Ardarik, and how to get ale stains out of a cloak.</p><blockquote>"I am the Spirit of Knowledge of the Ordered Universe, keeper of all past and future mysteries—not a roadside lost-and-found! Inquiries taken strictly from nine to noon, one scroll per pilgrim," Orlangur thundered, triggering an avalanche on nearby peaks.</blockquote><p>For travelers unwilling to wait in the freezing queue, a stall at the mountain base now sells hot herbal tea and a pocket guide titled "Orlangur’s Top 100 Frequently Asked Answers."</p>'
             },
             lore: {
                 langLabel: 'Высокое Наречие Магов',
                 title: '🐉 Orlangur-Draco: Ordo-Tabula pro Quaestionibus Mundi 📚',
                 summary: 'Spiritus Scientiae устал от пустых вопросов смертных — приём у Золотого Дракона строго по рунным талонам!',
-                fullText: '<p><em>[Знамение Золотого Дракона Упорядоченного]:</em></p><p><strong>«SCIENTIA EST POTESTAS!»</strong> Не тревожьте чертоги Познания вопросами о пропавших козах и ключах.</p><blockquote>«Только истинные загадки Упорядоченного достойны моего ответа!» — прогремел Орлангур.</blockquote>'
+                fullText: '<p><em>[Знамение Золотого Дракона Упорядоченного]:</em></p><p><strong>«SCIENTIA EST POTESTAS!»</strong> У врат Пещеры Познания воздвигнут рунный столп порядка. Всякий смертный обязан взять знак очереди и ожидать зова в тишине.</p><p>Запрещено тревожить бессмертный взор Орлангура вопросами о пропавших козах, зарытых горшках и любовных приворотах.</p><blockquote>«Только истинные загадки Упорядоченного достойны моего ответа! С девяти до полудня — и ни минутой позже!» — прогремел Золотой Дракон.</blockquote>'
             }
         }
     },
@@ -415,18 +415,18 @@ const articles = [
             ru: {
                 title: 'Гномы Западного Хьёрварда запатентовали саморазогревающуюся кружку для тёмного эля',
                 summary: 'В дно сосуда вплавлен осколок огненного рубина, который поддерживает температуру напитка даже в метель.',
-                fullText: '<p>Мастера-кузнецы подгорных кланов представили новинку для зимних походов и долгих пиров.</p><p>Благодаря микроскопической руне жара эль остаётся тёплым три дня подряд, а при необходимости кружкой можно растопить снег.</p><blockquote>«Настоящий воин не должен пить ледяную брагу на привале», — заявил главный рунодел клана.</blockquote>'
+                fullText: '<p>Мастера-кузнецы подгорных кланов Западного Хьёрварда представили главное изобретение этой зимы — тяжёлую кованую кружку «Очаг в ладони», созданную специально для долгих походов и ночных караулов.</p><p>В двойное дно сосуда из закалённой стали вплавлен крошечный осколок огненного рубина и выгравирована руна постоянного жара, которая нагревает содержимое ровно до температуры свежесваренного эля.</p><p>Испытания на перевале Седых Ветров показали, что напиток остаётся горячим трое суток подряд даже в лютую пургу, а если перевернуть пустую кружку вверх дном, на ней можно за пять минут поджарить пару колбасок или растопить снег для коня.</p><blockquote>«Настоящий воин не должен пить ледяную брагу на привале и стучать зубами громче, чем лязгает его секира о щит», — заявил на презентации главный рунодел клана Торин Железнобород.</blockquote><p>Первая партия из пятисот кружек разлетелась среди наёмников и купцов за два часа, а гильдия магов уже выразила обеспокоенность тем, что гномы тратят редкие огненные самоцветы на пивную посуду.</p>'
             },
             en: {
                 title: 'Dwarves of Western Hjorward Patent Self-Heating Mug for Dark Ale',
                 summary: 'A fire-ruby shard forged into the base keeps drinks warm even during fierce blizzards.',
-                fullText: '<p>Master smiths of the subterranean clans unveiled a new invention for winter marches and long feasts.</p><p>Powered by a microscopic heat rune, the mug keeps ale warm for three days straight and doubles as a snow-melter.</p><blockquote>"A true warrior should never drink freezing brew at camp," declared the clan’s chief runemaster.</blockquote>'
+                fullText: '<p>Master smiths of Western Hjorward’s subterranean clans have unveiled this winter’s hottest invention—a heavy forged tankard called "Hearth-in-Hand," built specifically for long marches and night watches.</p><p>Forged into the tankard’s double-layered steel base is a tiny fire-ruby shard etched with a sustained-heat rune that keeps drinks at the exact temperature of freshly brewed ale.</p><p>Field tests on Gray Winds Pass proved the brew stays piping hot for three days straight in a blizzard—and when flipped upside down, the empty mug can fry sausages or melt snow for a warhorse in five minutes.</p><blockquote>"A true warrior should never drink freezing brew at camp or chatter his teeth louder than his axe rings against a shield," declared chief runemaster Thorin Ironbeard.</blockquote><p>The first batch of five hundred tankards sold out to mercenaries and merchants within two hours, prompting complaints from the Mages Guild over using rare fire-gems for tavernware.</p>'
             },
             lore: {
                 langLabel: 'Рунное наречие кланов',
                 title: '🪓 Khazad-Hjorward: Runa-Ignis in Poculo Cervisiae 🍺',
                 summary: 'Кузнецы Западного Хьёрварда вплавили огненный рубин в кружки — эль остаётся горячим даже в снегах!',
-                fullText: '<p><em>[Клеймо Подгорных Кланов Хьёрварда]:</em></p><p><strong>«IGNIS ET FERRUM!»</strong> Двойное дно с руной огня хранит тепло три дня и три ночи.</p><blockquote>«Ни капли холодного эля на привале!» — девиз подгорных мастеров.</blockquote>'
+                fullText: '<p><em>[Клеймо Подгорных Кланов Хьёрварда]:</em></p><p><strong>«IGNIS ET FERRUM!»</strong> Двойное дно из гномьей стали с осколком огненного рубина хранит жар очага три дня и три ночи в любой метели.</p><p>На перевёрнутом дне можно жарить мясо в походе и топить лёд на перевалах Западного Хьёрварда.</p><blockquote>«Ни капли холодного эля на привале, пока горят горны подгорных кланов!» — девиз мастеров-руноделов.</blockquote>'
             }
         }
     },
@@ -443,21 +443,22 @@ const articles = [
             ru: {
                 title: 'Одноглазый странник Хрофт объявил новогоднее перемирие между войсками Молодых Богов и магами',
                 summary: 'На день Зимнего Солнцеворота в Хьёрварде запрещены боевые заклятия, а в тавернах подают бесплатный медовый сбитень.',
-                fullText: '<p>Древний странник Хрофт, помнящий ещё времена до падения старых богов, выступил гарантом праздничного перемирия по всему Хьёрварду.</p><p>Боевые отряды сложили зачарованные клинки, чтобы вместе отметить смену цикла у костров с жареным кабаном и сбитнем.</p><blockquote>«Раз в год даже в Упорядоченном можно отложить посохи и просто поздравить соседей», — улыбнулся Хрофт.</blockquote>'
+                fullText: '<p>Древний одноглазый странник Хрофт, помнящий ещё времена до падения Старых Богов, выступил гарантом великого праздничного перемирия на всей территории Восточного и Западного Хьёрварда.</p><p>Согласно заключённому договору, на три дня Зимнего Солнцеворота легионы Молодых Богов, вольные наёмники и адепты Истинной Магии складывают зачарованные клинки и ставят запрет на любые боевые заклятия.</p><p>На нейтральной полосе у старого тракта уже зажгли стометровые костры, вокруг которых вчерашние противники вместе жарят кабанов, обмениваются трофейными амулетами и соревнуются в метании топоров по снеговикам.</p><blockquote>«Раз в год даже в суровом Упорядоченном можно отложить боевые посохи, снять шлемы и просто поздравить соседей с тем, что мир снова устоял», — улыбнулся Хрофт, поднимая рог с пряным медовым сбитнем.</blockquote><p>Во всех придорожных тавернах континента до самого рассвета за счёт древнего странника наливают горячий сбитень с корицей и подают пироги с дичью каждому путнику.</p>'
             },
             en: {
                 title: 'One-Eyed Wanderer Hroft Declares New Year Truce Between Young Gods’ Armies and Mages',
                 summary: 'Combat spells are banned across Hjorward for the Winter Solstice as taverns serve free honey sbiten.',
-                fullText: '<p>Ancient wanderer Hroft, who remembers the days before the fall of the old gods, guaranteed a holiday truce across Hjorward.</p><p>Warbands set aside their enchanted blades to celebrate the cycle’s turn around bonfires with roast boar and hot spiced honey.</p><blockquote>"Once a year, even in the Ordered Universe, we can put down our staves and toast our neighbors," smiled Hroft.</blockquote>'
+                fullText: '<p>Ancient one-eyed wanderer Hroft, who remembers the ages before the fall of the Old Gods, has guaranteed a grand holiday truce across both Eastern and Western Hjorward.</p><p>Under the pact, for the three days of the Winter Solstice, the legions of the Young Gods, free mercenaries, and True Magic adepts have sheathed their enchanted blades and banned all combat spells.</p><p>Along the neutral border road, hundred-foot bonfires now blaze as yesterday’s rivals roast wild boars together, swap trophy amulets, and compete in axe-throwing at snowmen.</p><blockquote>"Once a year, even in the harsh Ordered Universe, we can set down our battle staves, take off our helms, and simply toast our neighbors that the world still stands," smiled Hroft, raising a horn of spiced honey sbiten.</blockquote><p>Across every roadside tavern on the continent, hot cinnamon sbiten and venison pies are served free until dawn on the ancient wanderer’s tab.</p>'
             },
             lore: {
                 langLabel: 'Высокое Наречие Магов',
                 title: '🎄 Pax Hrofti: Solstitium Hiemis in Omni Hjorward 🗡️',
                 summary: 'Одноглазый Хрофт объявил перемирие во всём Упорядоченном — боевая магия под запретом до рассвета!',
-                fullText: '<p><em>[Песнь Зимнего Солнцеворота // Хьёрвард]:</em></p><p><strong>«PAX IN ORDO!»</strong> Старый странник Хрофт примирил магов и воинов за общим праздничным столом.</p><blockquote>«Сегодня клинки спят в ножнах, а кубки полны горячего мёда!» — провозгласил Хрофт.</blockquote>'
+                fullText: '<p><em>[Песнь Зимнего Солнцеворота // Хьёрвард]:</em></p><p><strong>«PAX IN ORDO ET GLORIA!»</strong> Древний одноглазый странник Хрофт примирил воинов Молодых Богов и магов за общим праздничным столом у костров Срединного Мира.</p><p>Боевые заклятия и клинки запечатаны до рассвета, а в тавернах льётся пряный медовый сбитень.</p><blockquote>«Сегодня клинки спят в ножнах, а кубки полны горячего мёда во славу нового цикла!» — провозгласил Хрофт.</blockquote>'
             }
         }
     }
+
 ];
 
 // --- АВТООПРЕДЕЛЕНИЕ ЯЗЫКА РЕГИОНА И РЕЖИМ ОРИГИНАЛА ВСЕЛЕННОЙ ---
