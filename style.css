@@ -532,4 +532,21 @@ nav button, .icon-btn {
         flex-wrap: wrap;
     }
 }
+/* Градиенты для вселенной Хьёрварда */
+.bg-hjorward {
+    background: linear-gradient(135deg, #2c1654 0%, #4a1c40 50%, #1a0f2e 100%);
+}
+.bg-hjorward-2 {
+    background: linear-gradient(135deg, #1b3b36 0%, #2d5a4c 100%);
+}
+.bg-hjorward-3 {
+    background: linear-gradient(135deg, #3d2314 0%, #6e3b1e 100%);
+}
+
+/* Чтобы 5 кнопок фильтров красиво умещались в одну строку на ПК */
+@media (max-width: 1140px) {
+    .header-content, .nav-controls, nav {
+        flex-wrap: wrap;
+    }
+}
 

@@ -345,6 +345,118 @@ const articles = [
                 fullText: '<p><em>[Глашатай Драконьего Предела // Вечер Звезды]:</em></p><p><strong>«DREM YOL LOK, WHITERUN!»</strong> Двадцатиметровая сосна у Златолиста сияет Великими Камнями Душ, но магам Коллегии подход закрыт!</p><blockquote>«В прошлом году ученик крикнул YOL TOOR SHUL на свечи — крыша Белетора горела три дня!» — стража Вайтрана.</blockquote>'
             }
         }
+    },
+	{
+        id: 13,
+        category: 'hjorward',
+        categoryName: 'Хьёрвард',
+        bannerClass: 'bg-hjorward',
+        emoji: '🧙‍♂️⚡🌌',
+        bannerLabel: 'Восточный Хьёрвард',
+        date: '28 Дней Тьмы, Эпоха Перемен',
+        baseReactions: { fire: 64, laugh: 42, wow: 51, love: 19, epic: 88 },
+        translations: {
+            ru: {
+                title: 'Истинные Маги Хедин и Ракот открыли платные курсы по свержению Молодых Богов за три выходных',
+                summary: 'В программе экспресс-семинара: основы некромантии для чайников, защита от гнева Орлангура и правильный подбор доспехов.',
+                fullText: '<p>На границе Восточного Хьёрварда открылась выездная академия магии под руководством Истинных Магов Хедина и Ракота.</p><p>Слушателям обещают за три дня объяснить, как не запутаться в потоках Силы Упорядоченного и не превратить собственную башню в кратер.</p><blockquote>«Главное правило юного мага — никогда не спорить с Духом Познания Орлангуром на голодный желудок», — подчеркнул в вводной лекции Хедин.</blockquote>'
+            },
+            en: {
+                title: 'True Mages Hedin and Rakoth Launch Weekend Crash Course on Overthrowing Young Gods',
+                summary: 'Syllabus includes Necromancy for Beginners, shielding from Orlangur’s wrath, and proper armor fitting.',
+                fullText: '<p>A pop-up magic academy led by True Mages Hedin and Rakoth has opened on the borders of Eastern Hjorward.</p><p>Students are promised a three-day breakdown on channeling the Ordered Universe’s magic without turning their tower into a crater.</p><blockquote>"Rule number one for any young mage: never argue with Orlangur, the Spirit of Knowledge, on an empty stomach," Hedin noted.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Высокое Наречие Магов',
+                title: '🧙‍♂️ Hedin & Rakoth: Arcanum-Ordo contra Iuvenes Deos ⚡',
+                summary: 'Magia Vera in Hjorward! Курсы обращения с Силой Упорядоченного и защита от взора Орлангура!',
+                fullText: '<p><em>[Свиток Высокого Наречия Магов // Восточный Хьёрвард]:</em></p><p><strong>«ORDO ET TENEBRIS!»</strong> Истинные Маги открыли врата знания для смертных магов Срединного Мира.</p><blockquote>«Не тревожь Великого Дракона Орлангура без веской причины!» — начертал Хедин.</blockquote>'
+            }
+        }
+    },
+    {
+        id: 14,
+        category: 'hjorward',
+        categoryName: 'Хьёрвард',
+        bannerClass: 'bg-hjorward-2',
+        emoji: '🐉📚💎',
+        bannerLabel: 'Пещеры Орлангура',
+        date: '25 Дней Тьмы, Эпоха Перемен',
+        baseReactions: { fire: 49, laugh: 77, wow: 38, love: 25, epic: 62 },
+        translations: {
+            ru: {
+                title: 'Дух Познания Орлангур ввёл электронную очередь для путников, желающих задать философский вопрос',
+                summary: 'Золотой дракон устал от круглосуточных паломников и теперь отвечает только по предварительной записи через рунный камень.',
+                fullText: '<p>У входа в чертоги Великого Золотого Дракона Орлангура установили зачарованный обелиск с выдачей номерков.</p><p>По словам хранителей, половина посетителей приходила не за тайнами мироздания, а чтобы спросить, где они оставили ключи от погреба.</p><blockquote>«Я Дух Познания Упорядоченного, а не бюро находок! Вопросы принимаю строго с девяти до полудня», — прогремел Орлангур.</blockquote>'
+            },
+            en: {
+                title: 'Orlangur, Spirit of Knowledge, Introduces Ticket Queue for Pilgrims with Philosophical Questions',
+                summary: 'The Golden Dragon grew tired of 24/7 visitors and now answers riddles strictly by rune-stone appointment.',
+                fullText: '<p>An enchanted obelisk dispensing queue numbers has been erected outside the caverns of the Great Golden Dragon Orlangur.</p><p>Keepers report half of the pilgrims came not for cosmic truths, but to ask where they left their cellar keys.</p><blockquote>"I am the Spirit of Knowledge of the Ordered Universe, not a lost-and-found! Inquiries taken 9 AM to noon only," Orlangur thundered.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Высокое Наречие Магов',
+                title: '🐉 Orlangur-Draco: Ordo-Tabula pro Quaestionibus Mundi 📚',
+                summary: 'Spiritus Scientiae устал от пустых вопросов смертных — приём у Золотого Дракона строго по рунным талонам!',
+                fullText: '<p><em>[Знамение Золотого Дракона Упорядоченного]:</em></p><p><strong>«SCIENTIA EST POTESTAS!»</strong> Не тревожьте чертоги Познания вопросами о пропавших козах и ключах.</p><blockquote>«Только истинные загадки Упорядоченного достойны моего ответа!» — прогремел Орлангур.</blockquote>'
+            }
+        }
+    },
+    {
+        id: 15,
+        category: 'hjorward',
+        categoryName: 'Хьёрвард',
+        bannerClass: 'bg-hjorward-3',
+        emoji: '🪓🍺⚒️',
+        bannerLabel: 'Подгорные чертоги',
+        date: '22 Дня Тьмы, Эпоха Перемен',
+        baseReactions: { fire: 55, laugh: 83, wow: 21, love: 34, epic: 47 },
+        translations: {
+            ru: {
+                title: 'Гномы Западного Хьёрварда запатентовали саморазогревающуюся кружку для тёмного эля',
+                summary: 'В дно сосуда вплавлен осколок огненного рубина, который поддерживает температуру напитка даже в метель.',
+                fullText: '<p>Мастера-кузнецы подгорных кланов представили новинку для зимних походов и долгих пиров.</p><p>Благодаря микроскопической руне жара эль остаётся тёплым три дня подряд, а при необходимости кружкой можно растопить снег.</p><blockquote>«Настоящий воин не должен пить ледяную брагу на привале», — заявил главный рунодел клана.</blockquote>'
+            },
+            en: {
+                title: 'Dwarves of Western Hjorward Patent Self-Heating Mug for Dark Ale',
+                summary: 'A fire-ruby shard forged into the base keeps drinks warm even during fierce blizzards.',
+                fullText: '<p>Master smiths of the subterranean clans unveiled a new invention for winter marches and long feasts.</p><p>Powered by a microscopic heat rune, the mug keeps ale warm for three days straight and doubles as a snow-melter.</p><blockquote>"A true warrior should never drink freezing brew at camp," declared the clan’s chief runemaster.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Рунное наречие кланов',
+                title: '🪓 Khazad-Hjorward: Runa-Ignis in Poculo Cervisiae 🍺',
+                summary: 'Кузнецы Западного Хьёрварда вплавили огненный рубин в кружки — эль остаётся горячим даже в снегах!',
+                fullText: '<p><em>[Клеймо Подгорных Кланов Хьёрварда]:</em></p><p><strong>«IGNIS ET FERRUM!»</strong> Двойное дно с руной огня хранит тепло три дня и три ночи.</p><blockquote>«Ни капли холодного эля на привале!» — девиз подгорных мастеров.</blockquote>'
+            }
+        }
+    },
+    {
+        id: 16,
+        category: 'hjorward',
+        categoryName: 'Хьёрвард',
+        bannerClass: 'bg-hjorward',
+        emoji: '🎄🗡️❄️',
+        bannerLabel: 'Хьёрвард • Зимний Солнцеворот',
+        date: '30 Дней Тьмы, Эпоха Перемен',
+        baseReactions: { fire: 79, laugh: 68, wow: 44, love: 52, epic: 91 },
+        translations: {
+            ru: {
+                title: 'Одноглазый странник Хрофт объявил новогоднее перемирие между войсками Молодых Богов и магами',
+                summary: 'На день Зимнего Солнцеворота в Хьёрварде запрещены боевые заклятия, а в тавернах подают бесплатный медовый сбитень.',
+                fullText: '<p>Древний странник Хрофт, помнящий ещё времена до падения старых богов, выступил гарантом праздничного перемирия по всему Хьёрварду.</p><p>Боевые отряды сложили зачарованные клинки, чтобы вместе отметить смену цикла у костров с жареным кабаном и сбитнем.</p><blockquote>«Раз в год даже в Упорядоченном можно отложить посохи и просто поздравить соседей», — улыбнулся Хрофт.</blockquote>'
+            },
+            en: {
+                title: 'One-Eyed Wanderer Hroft Declares New Year Truce Between Young Gods’ Armies and Mages',
+                summary: 'Combat spells are banned across Hjorward for the Winter Solstice as taverns serve free honey sbiten.',
+                fullText: '<p>Ancient wanderer Hroft, who remembers the days before the fall of the old gods, guaranteed a holiday truce across Hjorward.</p><p>Warbands set aside their enchanted blades to celebrate the cycle’s turn around bonfires with roast boar and hot spiced honey.</p><blockquote>"Once a year, even in the Ordered Universe, we can put down our staves and toast our neighbors," smiled Hroft.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Высокое Наречие Магов',
+                title: '🎄 Pax Hrofti: Solstitium Hiemis in Omni Hjorward 🗡️',
+                summary: 'Одноглазый Хрофт объявил перемирие во всём Упорядоченном — боевая магия под запретом до рассвета!',
+                fullText: '<p><em>[Песнь Зимнего Солнцеворота // Хьёрвард]:</em></p><p><strong>«PAX IN ORDO!»</strong> Старый странник Хрофт примирил магов и воинов за общим праздничным столом.</p><blockquote>«Сегодня клинки спят в ножнах, а кубки полны горячего мёда!» — провозгласил Хрофт.</blockquote>'
+            }
+        }
     }
 ];
 
@@ -422,7 +534,12 @@ const weatherForecasts = {
     skyrim: [
         { icon: '❄️', temp: '-6°C', desc: 'Метель, порывы Фус-Ро-Да до 15 м/с' },
         { icon: '🧀', temp: '-2°C', desc: 'Облачно, осадки в виде сыра' }
+    ],
+	hjorward: [
+        { icon: '🌌', temp: '-4°C', desc: 'Магическое сияние, слабый ветер Тьмы' },
+        { icon: '⚡', temp: '+3°C', desc: 'Возмущения потоков Упорядоченного' }
     ]
+
 };
 
 // --- НАТИВНАЯ РЕКЛАМА МИРОВ ---
@@ -513,7 +630,37 @@ const WORLD_ADS = [
                 alertMsg: '💰 Belethor: «Drem Yol Lok! 4 Septims for your iron dagger!»'
             }
         }
+    },
+	{
+        id: 'ad-hjorward',
+        category: 'hjorward',
+        bgClass: 'bg-hjorward',
+        icon: '🧙‍♂️🔮',
+        translations: {
+            ru: {
+                tag: 'Объявление • Башня Хедина и Ракота',
+                title: 'Устали от капризов Молодых Богов? Запишитесь в легион Истинных Магов!',
+                desc: 'Выдаём базовый посох, амулет от сглаза и путеводитель по Упорядоченному. Скидка 50% выпускникам магических школ!',
+                cta: 'Вступить в орден',
+                alertMsg: '🔮 Ракот: «Отлично! Твоя душа уже внесена в списки. Ждём у границы Восточного Хьёрварда на рассвете!»'
+            },
+            en: {
+                tag: 'Notice • Tower of Hedin & Rakoth',
+                title: 'Tired of Young Gods’ Whims? Enlist in the True Mages Legion!',
+                desc: 'Free starter staff, anti-hex amulet, and Ordered Universe guidebook. 50% off for magic school graduates!',
+                cta: 'Join the Order',
+                alertMsg: '🔮 Rakoth: "Splendid! Your name is inscribed in the tome. Meet us at Eastern Hjorward’s border at dawn!"'
+            },
+            lore: {
+                tag: 'Edictum • Magia Vera',
+                title: '🧙‍♂️ Hedin & Rakoth: Ordo Magorum Verorum Vocat! 🔮',
+                desc: 'Baculus et amuletum gratis! Присоединяйся к Истинным Магам Хьёрварда!',
+                cta: 'Intrare Ordinem',
+                alertMsg: '🔮 Rakoth: «Ordo et Tenebris! Ждём тебя у башни на рассвете!»'
+            }
+        }
     }
+
 ];
 
 function triggerWorldAd(adId) {
@@ -531,7 +678,7 @@ let currentModalId = null;
 let weatherIdx = 0;
 
 function updateTicker() {
-    document.getElementById('ticker-list').innerHTML = [12, 11, 10, 7].map(id => {
+    document.getElementById('ticker-list').innerHTML = [16, 12, 11, 10, 7].map(id => {
         const item = articles.find(a => a.id === id);
         return `<span class="ticker-item" onclick="openModal(${item.id})">⚡ ${getArticleText(item).title}</span>`;
     }).join('');
@@ -573,7 +720,8 @@ function updateWeather(next = false) {
     const worlds = [
         { cat: 'kindness', name: 'Орбита Сатурна • Эдем-9' },
         { cat: 'cyberpunk', name: 'Найт-Сити • 2077' },
-        { cat: 'skyrim', name: 'Вайтран • Тамриэль' }
+        { cat: 'skyrim', name: 'Вайтран • Тамриэль' },
+        { cat: 'hjorward', name: 'Хьёрвард • Упорядоченное' }
     ];
     document.getElementById('weather-grid').innerHTML = worlds.map(w => {
         const f = weatherForecasts[w.cat][weatherIdx];
@@ -822,7 +970,8 @@ const ARCHIVE_COLLECTIONS = {
 	all: 'ambientforfilm',
     kindness: 'ambient-space-music-hd',
     skyrim: '53-skyrim-atmospheres',
-    cyberpunk: 'cyberpunk-albums'
+    cyberpunk: 'cyberpunk-albums',
+	hjorward: 'epic-fantasy-music'
 };
 
 const playlistCache = {};
