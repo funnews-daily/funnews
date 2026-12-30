@@ -1,5 +1,5 @@
 const IMAGE_EXT = 'jpg';
-const SITE_VERSION = 'v1.4.0';
+const SITE_VERSION = 'v1.4.1';
 
 const REACTION_TYPES = [
     { key: 'fire', emoji: '🔥', label: 'Огонь' },
