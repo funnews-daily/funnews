@@ -479,6 +479,7 @@ function getArticleText(article) {
 function setLanguageMode(mode) {
     currentLang = mode;
     localStorage.setItem('funnews_lang', mode);
+	updateHero();
 	updateTicker();
     renderNews();
     if (currentModalId && document.getElementById('article-modal').style.display === 'flex') {
@@ -700,6 +701,17 @@ let readArticles = JSON.parse(localStorage.getItem('funnews_read') || '[]');
 let currentFilter = 'all';
 let currentModalId = null;
 let weatherIdx = 0;
+
+function updateHero() {
+    const t = getArticleText(heroArticle);
+    document.getElementById('hero-section').innerHTML = `
+        <span class="badge">${t.badge || heroArticle.categoryName}</span>
+        <h1>${t.title}</h1>
+        <p>${t.subtitle || ''}</p>
+        <button class="btn" onclick="openModal('hero')">${t.btn || 'Читать полностью'}</button>
+    `;
+}
+
 
 function updateTicker() {
     document.getElementById('ticker-list').innerHTML = [16, 12, 11, 10, 7].map(id => {
