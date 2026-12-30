@@ -616,23 +616,6 @@ function renderNews(filter = currentFilter) {
         return;
     }
 
-    const matchingAds = filter === 'all' ? WORLD_ADS : WORLD_ADS.filter(ad => ad.category === filter);
-    const activeAd = matchingAds[Math.floor(Math.random() * matchingAds.length)];
-    const adText = activeAd ? (activeAd.translations[currentLang] || activeAd.translations['ru']) : null;
-    const adHtml = activeAd ? `
-        <div class="ad-card ${activeAd.bgClass}">
-            <span class="ad-badge">${adText.tag}</span>
-            <div class="ad-content">
-                <span class="ad-icon">${activeAd.icon}</span>
-                <div class="ad-text">
-                    <h3>${adText.title}</h3>
-                    <p>${adText.desc}</p>
-                </div>
-            </div>
-            <button class="ad-btn" onclick="triggerWorldAd('${activeAd.id}')">${adText.cta}</button>
-        </div>
-    ` : '';
-
     const cardsHtml = list.map(a => {
         const t = getArticleText(a);
         const counts = getArticleCounts(a);
@@ -656,10 +639,33 @@ function renderNews(filter = currentFilter) {
         </article>`;
     });
 
-    if (adHtml && cardsHtml.length > 0) {
-        cardsHtml.splice(Math.min(3, cardsHtml.length), 0, adHtml);
+    // Вставляем рекламу после каждых 3 карточек (после 3-й, 6-й и 9-й новости)
+    const matchingAds = filter === 'all' ? [...WORLD_ADS] : WORLD_ADS.filter(ad => ad.category === filter);
+    if (matchingAds.length > 0 && cardsHtml.length > 3) {
+        matchingAds.sort(() => Math.random() - 0.5);
+        let adCounter = 0;
+        for (let i = 3; i < cardsHtml.length; i += 4) {
+            const ad = matchingAds[adCounter % matchingAds.length];
+            const t = ad.translations[currentLang] || ad.translations['ru'];
+            const banner = `
+                <div class="ad-card ${ad.bgClass}">
+                    <span class="ad-badge">${t.tag}</span>
+                    <div class="ad-content">
+                        <span class="ad-icon">${ad.icon}</span>
+                        <div class="ad-text">
+                            <h3>${t.title}</h3>
+                            <p>${t.desc}</p>
+                        </div>
+                    </div>
+                    <button class="ad-btn" onclick="triggerWorldAd('${ad.id}')">${t.cta}</button>
+                </div>
+            `;
+            cardsHtml.splice(i, 0, banner);
+            adCounter++;
+        }
     }
     container.innerHTML = cardsHtml.join('');
+
 }
 
 
