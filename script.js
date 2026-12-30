@@ -882,20 +882,30 @@ async function loadArchivePlaylist(identifier) {
 }
 
 
+function getRandomTrackIndex() {
+    if (currentPlaylist.length <= 1) return 0;
+    let nextIdx;
+    do {
+        nextIdx = Math.floor(Math.random() * currentPlaylist.length);
+    } while (nextIdx === currentTrackIdx); // Чтобы один и тот же трек не выпал дважды подряд
+    return nextIdx;
+}
+
 function playTrackFromList(index) {
     if (!radioPlaying || !currentPlaylist.length) return;
     currentTrackIdx = index % currentPlaylist.length;
     bgAudio.src = currentPlaylist[currentTrackIdx];
     bgAudio.play().catch(() => {
-        // Если текущий файл не открылся — пробуем следующий
-        playTrackFromList(currentTrackIdx + 1);
+        // Если текущий файл не открылся — берём другой случайный трек
+        playTrackFromList(getRandomTrackIndex());
     });
 }
 
-// Когда трек заканчивается — автоматически включается следующий
+// Когда трек заканчивается — выбирается новый случайный трек из каталога
 bgAudio.addEventListener('ended', () => {
-    playTrackFromList(currentTrackIdx + 1);
+    playTrackFromList(getRandomTrackIndex());
 });
+
 
 async function startWorldSound(world) {
     stopRadioNodes();
