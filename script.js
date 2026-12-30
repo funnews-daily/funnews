@@ -479,14 +479,17 @@ function getArticleText(article) {
 function setLanguageMode(mode) {
     currentLang = mode;
     localStorage.setItem('funnews_lang', mode);
-	updateHero();
-	updateTicker();
+    stopSpeechUI();
+    populateVoices();
+    updateHero();
+    updateTicker();
     renderNews();
     if (currentModalId && document.getElementById('article-modal').style.display === 'flex') {
         openModal(currentModalId);
     }
     updateLangButtonUI();
 }
+
 
 function toggleLoreOriginal() {
     const defaultRegionLang = (navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
@@ -876,9 +879,9 @@ function toggleReaction(id, key) {
 }
 
 function openModal(id) {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    document.getElementById('tts-btn').classList.remove('speaking');
-    document.getElementById('tts-btn').innerText = '🔊 Прослушать новость';
+    stopSpeechUI();
+    populateVoices();
+
 
     currentModalId = id;
     const data = id === 'hero' ? heroArticle : articles.find(a => a.id === id);
@@ -912,9 +915,10 @@ function openModal(id) {
 
 
 function closeModal() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    stopSpeechUI();
     document.getElementById('article-modal').style.display = 'none';
 }
+
 
 function openRandomArticle() {
     openModal(articles[Math.floor(Math.random() * articles.length)].id);
@@ -933,22 +937,114 @@ function copyArticleLink() {
     });
 }
 
-function toggleSpeech() {
+// --- ПРОДВИНУТЫЙ ДИКТОР МУЛЬТИВСЕЛЕННОЙ ---
+let ttsVoices = [];
+let ttsQueue = [];
+let ttsActive = false;
+
+function populateVoices() {
     if (!('speechSynthesis' in window)) return;
+    ttsVoices = window.speechSynthesis.getVoices();
+    const select = document.getElementById('tts-voice');
+    if (!select) return;
+
+    const targetPrefix = currentLang === 'en' ? 'en' : 'ru';
+    const filtered = ttsVoices.filter(v => v.lang.toLowerCase().startsWith(targetPrefix));
+    const list = filtered.length ? filtered : ttsVoices;
+
+    select.innerHTML = `<option value="">🎭 Голос мира (Авто)</option>` +
+        list.map(v => `<option value="${v.name}">${v.name.replace(/Microsoft |Google /g, '')}</option>`).join('');
+}
+
+if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = populateVoices;
+}
+
+function stopSpeechUI() {
+    ttsActive = false;
+    ttsQueue = [];
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     const btn = document.getElementById('tts-btn');
-    if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
+    if (btn) {
         btn.classList.remove('speaking');
         btn.innerText = '🔊 Прослушать новость';
+    }
+    document.querySelectorAll('.tts-highlight').forEach(el => el.classList.remove('tts-highlight'));
+    if (typeof bgAudio !== 'undefined') bgAudio.volume = 0.35;
+}
+
+function speakNextChunk(worldPreset) {
+    if (!ttsActive || ttsQueue.length === 0) {
+        stopSpeechUI();
         return;
     }
-    const u = new SpeechSynthesisUtterance(`${document.getElementById('modal-title').innerText}. ${document.getElementById('modal-text').innerText}`);
-    u.lang = currentLang === 'en' ? 'en-US' : 'ru-RU';
-    u.onend = u.onerror = () => { btn.classList.remove('speaking'); btn.innerText = '🔊 Прослушать новость'; };
-    btn.classList.add('speaking');
-    btn.innerText = '⏹️ Остановить';
+
+    const chunk = ttsQueue.shift();
+    document.querySelectorAll('.tts-highlight').forEach(el => el.classList.remove('tts-highlight'));
+    if (chunk.el) chunk.el.classList.add('tts-highlight');
+
+    const u = new SpeechSynthesisUtterance(chunk.text);
+    const targetLang = currentLang === 'en' ? 'en-US' : 'ru-RU';
+    u.lang = targetLang;
+
+    const chosenName = document.getElementById('tts-voice')?.value;
+    if (chosenName) {
+        const found = ttsVoices.find(v => v.name === chosenName);
+        if (found) u.voice = found;
+    } else {
+        const best = ttsVoices.find(v => v.lang.toLowerCase().startsWith(currentLang === 'en' ? 'en' : 'ru') && (v.name.includes('Natural') || v.name.includes('Google')));
+        if (best) u.voice = best;
+    }
+
+    const userSpeed = parseFloat(document.getElementById('tts-rate')?.value || '1');
+    u.rate = Math.min(1.8, Math.max(0.6, worldPreset.rate * userSpeed));
+    u.pitch = worldPreset.pitch;
+
+    u.onend = () => speakNextChunk(worldPreset);
+    u.onerror = () => stopSpeechUI();
+
     window.speechSynthesis.speak(u);
 }
+
+function toggleSpeech() {
+    if (!('speechSynthesis' in window)) return;
+    if (ttsActive || window.speechSynthesis.speaking) {
+        stopSpeechUI();
+        return;
+    }
+
+    const data = currentModalId === 'hero' ? heroArticle : articles.find(a => a.id === currentModalId);
+    const cat = data ? data.category : 'all';
+
+    const presets = {
+        kindness: { pitch: 1.12, rate: 0.96 },
+        cyberpunk: { pitch: 0.90, rate: 1.12 },
+        skyrim: { pitch: 0.80, rate: 0.90 },
+        hjorward: { pitch: 0.78, rate: 0.88 },
+        all: { pitch: 1.0, rate: 1.0 }
+    };
+    const preset = presets[cat] || presets.all;
+
+    const titleEl = document.getElementById('modal-title');
+    ttsQueue = [{ text: titleEl.innerText, el: titleEl }];
+
+    document.querySelectorAll('#modal-text p, #modal-text blockquote').forEach(p => {
+        const txt = p.innerText.trim();
+        if (txt) ttsQueue.push({ text: txt, el: p });
+    });
+
+    if (typeof bgAudio !== 'undefined' && typeof radioPlaying !== 'undefined' && radioPlaying) {
+        bgAudio.volume = 0.07;
+    }
+
+    ttsActive = true;
+    const btn = document.getElementById('tts-btn');
+    btn.classList.add('speaking');
+    btn.innerText = '⏹️ Остановить';
+
+    speakNextChunk(preset);
+}
+
 
 
 document.getElementById('modal-scroll-area').addEventListener('scroll', function() {

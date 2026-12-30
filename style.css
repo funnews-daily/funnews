@@ -549,4 +549,31 @@ nav button, .icon-btn {
         flex-wrap: wrap;
     }
 }
+/* Панель улучшенного диктора и подсветка абзацев */
+.tts-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.tts-select {
+    background: var(--bg-body);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    max-width: 210px;
+}
+
+.tts-highlight {
+    background: rgba(255, 71, 87, 0.12);
+    border-left: 3px solid var(--primary);
+    padding-left: 10px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
 
