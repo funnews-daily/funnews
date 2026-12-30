@@ -448,15 +448,25 @@ if (shared) openModal(shared === 'hero' ? 'hero' : Number(shared));
     }
     link.href = canvas.toDataURL('image/png');
 })();
-// --- АВТОНОМНОЕ РАДИО МУЛЬТИВСЕЛЕННОЙ (100% работает без внешних серверов) ---
+// --- РАДИО МУЛЬТИВСЕЛЕННОЙ (Авто-плейлисты с Internet Archive + резервный звук) ---
+const ARCHIVE_COLLECTIONS = {
+    skyrim: '53-skyrim-atmospheres',
+    cyberpunk: 'cyberpunk-albums'
+};
+
+const playlistCache = {};
+let currentPlaylist = [];
+let currentTrackIdx = 0;
+
+let bgAudio = new Audio();
+bgAudio.volume = 0.35;
+
 let audioCtx = null;
 let radioPlaying = false;
 let radioNodes = [];
-let radioTimers = [];
 
 function stopRadioNodes() {
-    radioTimers.forEach(t => clearInterval(t));
-    radioTimers = [];
+    bgAudio.pause();
     radioNodes.forEach(n => {
         try { n.stop(); } catch (e) {}
         try { n.disconnect(); } catch (e) {}
@@ -464,24 +474,9 @@ function stopRadioNodes() {
     radioNodes = [];
 }
 
-function createNoiseBuffer(ctx) {
-    const size = ctx.sampleRate * 3;
-    const buffer = ctx.createBuffer(1, size, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    let lastOut = 0;
-    for (let i = 0; i < size; i++) {
-        const white = Math.random() * 2 - 1;
-        data[i] = (lastOut + (0.04 * white)) / 1.04; // Мягкий коричневый шум
-        lastOut = data[i];
-        data[i] *= 2.5;
-    }
-    return buffer;
-}
-
-function startWorldSound(world) {
+function startAmbientSynth() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    stopRadioNodes();
 
     const master = audioCtx.createGain();
     master.gain.setValueAtTime(0.001, audioCtx.currentTime);
@@ -489,75 +484,67 @@ function startWorldSound(world) {
     master.connect(audioCtx.destination);
     radioNodes.push(master);
 
-    const noiseBuffer = createNoiseBuffer(audioCtx);
+    [110, 138.59, 164.81, 220].forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const g = audioCtx.createGain();
+        g.gain.value = 0.12;
+        osc.connect(g);
+        g.connect(master);
+        osc.start();
+        radioNodes.push(osc, g);
+    });
+}
 
-    if (world === 'cyberpunk') {
-        // Атмосфера Найт-Сити: дождь по крышам + низкий гул неоновых магистралей
-        const rain = audioCtx.createBufferSource();
-        rain.buffer = noiseBuffer;
-        rain.loop = true;
-        const rainFilter = audioCtx.createBiquadFilter();
-        rainFilter.type = 'bandpass';
-        rainFilter.frequency.value = 900;
-        rainFilter.Q.value = 0.7;
+// Загружаем список всех MP3 из каталога archive.org
+async function loadArchivePlaylist(identifier) {
+    if (playlistCache[identifier]) return playlistCache[identifier];
+    const res = await fetch(`https://archive.org{identifier}`);
+    const data = await res.json();
+    const tracks = data.files
+        .filter(f => f.name.toLowerCase().endsWith('.mp3'))
+        .map(f => `https://archive.org{identifier}/${encodeURIComponent(f.name)}`);
+    playlistCache[identifier] = tracks;
+    return tracks;
+}
 
-        const cityDrone = audioCtx.createOscillator();
-        cityDrone.type = 'triangle';
-        cityDrone.frequency.value = 55;
-        const droneGain = audioCtx.createGain();
-        droneGain.gain.value = 0.25;
+function playTrackFromList(index) {
+    if (!radioPlaying || !currentPlaylist.length) return;
+    currentTrackIdx = index % currentPlaylist.length;
+    bgAudio.src = currentPlaylist[currentTrackIdx];
+    bgAudio.play().catch(() => {
+        // Если текущий файл не открылся — пробуем следующий
+        playTrackFromList(currentTrackIdx + 1);
+    });
+}
 
-        rain.connect(rainFilter);
-        rainFilter.connect(master);
-        cityDrone.connect(droneGain);
-        droneGain.connect(master);
+// Когда трек заканчивается — автоматически включается следующий
+bgAudio.addEventListener('ended', () => {
+    playTrackFromList(currentTrackIdx + 1);
+});
 
-        rain.start();
-        cityDrone.start();
-        radioNodes.push(rain, rainFilter, cityDrone, droneGain);
+async function startWorldSound(world) {
+    stopRadioNodes();
+    const identifier = ARCHIVE_COLLECTIONS[world];
 
-    } else if (world === 'skyrim') {
-        // Атмосфера Скайрима: северный ветер + уютное потрескивание костра
-        const wind = audioCtx.createBufferSource();
-        wind.buffer = noiseBuffer;
-        wind.loop = true;
-        const windFilter = audioCtx.createBiquadFilter();
-        windFilter.type = 'lowpass';
-        windFilter.frequency.value = 280;
+    if (!identifier) {
+        startAmbientSynth();
+        return;
+    }
 
-        wind.connect(windFilter);
-        windFilter.connect(master);
-        wind.start();
-        radioNodes.push(wind, windFilter);
-
-        // Искры костра
-        radioTimers.push(setInterval(() => {
-            if (!radioPlaying) return;
-            const pop = audioCtx.createOscillator();
-            const popGain = audioCtx.createGain();
-            pop.type = 'square';
-            pop.frequency.setValueAtTime(120 + Math.random() * 400, audioCtx.currentTime);
-            popGain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-            popGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-            pop.connect(popGain);
-            popGain.connect(master);
-            pop.start();
-            pop.stop(audioCtx.currentTime + 0.04);
-        }, 350));
-
-    } else {
-        // Вселенная Добра: глубокий тёплый космический аккорд
-        [110, 138.59, 164.81, 220].forEach(freq => {
-            const osc = audioCtx.createOscillator();
-            osc.type = 'sine';
-            osc.frequency.value = freq;
-            const g = audioCtx.createGain();
-            g.gain.value = 0.12;
-            osc.connect(g);
-            g.connect(master);
-            osc.start();
-            radioNodes.push(osc, g);
-        });
+    try {
+        const tracks = await loadArchivePlaylist(identifier);
+        if (!radioPlaying) return;
+        if (tracks.length > 0) {
+            currentPlaylist = tracks;
+            // Запускаем со случайного трека из альбома
+            playTrackFromList(Math.floor(Math.random() * tracks.length));
+        } else {
+            startAmbientSynth();
+        }
+    } catch (e) {
+        if (radioPlaying) startAmbientSynth();
     }
 }
 
@@ -575,6 +562,7 @@ function toggleRadio() {
         startWorldSound(currentFilter);
     }
 }
+
 
 const originalRenderNews = renderNews;
 renderNews = function(filter = currentFilter) {
