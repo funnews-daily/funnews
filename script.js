@@ -500,14 +500,16 @@ function startAmbientSynth() {
 // Загружаем список всех MP3 из каталога archive.org
 async function loadArchivePlaylist(identifier) {
     if (playlistCache[identifier]) return playlistCache[identifier];
-    const res = await fetch(`https://archive.org{identifier}`);
+    const base = 'https://archive.org';
+    const res = await fetch(`${base}/metadata/${identifier}`);
     const data = await res.json();
     const tracks = data.files
         .filter(f => f.name.toLowerCase().endsWith('.mp3'))
-        .map(f => `https://archive.org{identifier}/${encodeURIComponent(f.name)}`);
+        .map(f => `${base}/download/${identifier}/${encodeURIComponent(f.name)}`);
     playlistCache[identifier] = tracks;
     return tracks;
 }
+
 
 function playTrackFromList(index) {
     if (!radioPlaying || !currentPlaylist.length) return;
