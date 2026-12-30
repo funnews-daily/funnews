@@ -937,10 +937,45 @@ function copyArticleLink() {
     });
 }
 
-// --- ПРОДВИНУТЫЙ ДИКТОР МУЛЬТИВСЕЛЕННОЙ ---
+// --- ПРОФЕССИОНАЛЬНЫЙ ДИКТОР МУЛЬТИВСЕЛЕННОЙ С УДАРЕНИЯМИ И ПАУЗАМИ ---
 let ttsVoices = [];
 let ttsQueue = [];
 let ttsActive = false;
+
+const PRONUNCIATION_MAP = [
+    [/Хьёрвард[ауеом]?/gi, 'Хьёр-вард'],
+    [/Орлангур[ауеом]?/gi, 'Орлан-гур'],
+    [/ту[’']ум[ауеом]?/gi, 'ту-ум'],
+    [/ксено-кот(ы|ов|ам|ами|ах)?/gi, 'ксено кот$1'],
+    [/рипердок(и|ов|ам|ами|ах)?/gi, 'рипер-док$1'],
+    [/нетраннер(ы|ов|ам|ами|ах)?/gi, 'нет-раннер$1'],
+    [/Фус Ро Да/gi, 'Фус, Ро, Да'],
+    [/Йол Тор Шул/gi, 'Йол, Тор, Шул'],
+    [/Эдем-9/gi, 'Эдем девять'],
+    [/Око-Lite/gi, 'Око Лайт'],
+    [/v2\.4/gi, 'версии два и четыре'],
+    [/v2\.5/gi, 'версии два и пять']
+];
+
+function prepareSpeechText(rawText) {
+    let text = rawText;
+
+    if (currentLang === 'ru') {
+        PRONUNCIATION_MAP.forEach(([regex, replacement]) => {
+            text = text.replace(regex, replacement);
+        });
+    }
+
+    text = text
+        .replace(/\s+[—–-]\s+/g, ', ... ')
+        .replace(/:\s+/g, ': ... ')
+        .replace(/;\s+/g, '; ... ')
+        .replace(/!\s+/g, '! ... ')
+        .replace(/\?\s+/g, '? ... ')
+        .replace(/\.\s+/g, '. .. ');
+
+    return text.trim();
+}
 
 function populateVoices() {
     if (!('speechSynthesis' in window)) return;
@@ -952,8 +987,8 @@ function populateVoices() {
     const filtered = ttsVoices.filter(v => v.lang.toLowerCase().startsWith(targetPrefix));
     const list = filtered.length ? filtered : ttsVoices;
 
-    select.innerHTML = `<option value="">🎭 Голос мира (Авто)</option>` +
-        list.map(v => `<option value="${v.name}">${v.name.replace(/Microsoft |Google /g, '')}</option>`).join('');
+    select.innerHTML = `<option value="">🎙️ Студийный голос (Авто)</option>` +
+        list.map(v => `<option value="${v.name}">${v.name.replace(/Microsoft |Google |Online \(Natural\) /g, '')}</option>`).join('');
 }
 
 if ('speechSynthesis' in window) {
@@ -983,7 +1018,8 @@ function speakNextChunk(worldPreset) {
     document.querySelectorAll('.tts-highlight').forEach(el => el.classList.remove('tts-highlight'));
     if (chunk.el) chunk.el.classList.add('tts-highlight');
 
-    const u = new SpeechSynthesisUtterance(chunk.text);
+    const preparedText = prepareSpeechText(chunk.text);
+    const u = new SpeechSynthesisUtterance(preparedText);
     const targetLang = currentLang === 'en' ? 'en-US' : 'ru-RU';
     u.lang = targetLang;
 
@@ -992,15 +1028,30 @@ function speakNextChunk(worldPreset) {
         const found = ttsVoices.find(v => v.name === chosenName);
         if (found) u.voice = found;
     } else {
-        const best = ttsVoices.find(v => v.lang.toLowerCase().startsWith(currentLang === 'en' ? 'en' : 'ru') && (v.name.includes('Natural') || v.name.includes('Google')));
+        const langVoices = ttsVoices.filter(v => v.lang.toLowerCase().startsWith(currentLang === 'en' ? 'en' : 'ru'));
+        const best = langVoices.find(v => v.name.includes('Natural') || v.name.includes('Online'))
+                  || langVoices.find(v => v.name.includes('Google'))
+                  || langVoices[0];
         if (best) u.voice = best;
     }
 
     const userSpeed = parseFloat(document.getElementById('tts-rate')?.value || '1');
-    u.rate = Math.min(1.8, Math.max(0.6, worldPreset.rate * userSpeed));
-    u.pitch = worldPreset.pitch;
 
-    u.onend = () => speakNextChunk(worldPreset);
+    if (chunk.isQuote) {
+        u.rate = Math.min(1.8, Math.max(0.6, (worldPreset.rate * 0.94) * userSpeed));
+        u.pitch = worldPreset.pitch * 0.92;
+    } else if (chunk.isTitle) {
+        u.rate = Math.min(1.8, Math.max(0.6, (worldPreset.rate * 0.92) * userSpeed));
+        u.pitch = worldPreset.pitch * 1.04;
+    } else {
+        u.rate = Math.min(1.8, Math.max(0.6, worldPreset.rate * userSpeed));
+        u.pitch = worldPreset.pitch;
+    }
+
+    u.onend = () => {
+        if (!ttsActive) return;
+        setTimeout(() => speakNextChunk(worldPreset), 280);
+    };
     u.onerror = () => stopSpeechUI();
 
     window.speechSynthesis.speak(u);
@@ -1017,24 +1068,31 @@ function toggleSpeech() {
     const cat = data ? data.category : 'all';
 
     const presets = {
-        kindness: { pitch: 1.12, rate: 0.96 },
-        cyberpunk: { pitch: 0.90, rate: 1.12 },
-        skyrim: { pitch: 0.80, rate: 0.90 },
-        hjorward: { pitch: 0.78, rate: 0.88 },
-        all: { pitch: 1.0, rate: 1.0 }
+        kindness: { pitch: 1.08, rate: 0.95 },
+        cyberpunk: { pitch: 0.94, rate: 1.06 },
+        skyrim: { pitch: 0.85, rate: 0.90 },
+        hjorward: { pitch: 0.82, rate: 0.88 },
+        all: { pitch: 0.98, rate: 0.96 }
     };
     const preset = presets[cat] || presets.all;
 
     const titleEl = document.getElementById('modal-title');
-    ttsQueue = [{ text: titleEl.innerText, el: titleEl }];
+    ttsQueue = [{ text: titleEl.innerText, el: titleEl, isTitle: true, isQuote: false }];
 
-    document.querySelectorAll('#modal-text p, #modal-text blockquote').forEach(p => {
-        const txt = p.innerText.trim();
-        if (txt) ttsQueue.push({ text: txt, el: p });
+    document.querySelectorAll('#modal-text p, #modal-text blockquote').forEach(el => {
+        const txt = el.innerText.trim();
+        if (txt) {
+            ttsQueue.push({
+                text: txt,
+                el: el,
+                isTitle: false,
+                isQuote: el.tagName.toLowerCase() === 'blockquote'
+            });
+        }
     });
 
     if (typeof bgAudio !== 'undefined' && typeof radioPlaying !== 'undefined' && radioPlaying) {
-        bgAudio.volume = 0.07;
+        bgAudio.volume = 0.06;
     }
 
     ttsActive = true;
