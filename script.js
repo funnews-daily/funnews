@@ -276,7 +276,7 @@ function renderNews(filter = currentFilter) {
     const container = document.getElementById('news-container');
     let list = filter === 'all' ? articles : articles.filter(a => a.category === filter);
     if (q) list = list.filter(a => a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q));
-	list.sort((a, b) => a.id - b.id);
+	list.sort((a, b) => b.id - a.id);
     document.getElementById('results-count').innerText = `Показано новостей: ${list.length}`;
     if (!list.length) {
         container.innerHTML = `<div class="empty-state"><h3>Ничего не найдено 🛸</h3></div>`;
