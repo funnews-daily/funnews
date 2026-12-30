@@ -17,11 +17,26 @@ const articles = [
         bannerClass: 'bg-kindness',
         emoji: '🪐🐱✨',
         bannerLabel: 'Эдем-9 • Сатурн',
-        title: 'На орбите Сатурна открыли первый межгалактический заповедник обнимашек',
         date: '29 декабря 3042',
         baseReactions: { fire: 14, laugh: 5, wow: 19, love: 84, epic: 7 },
-        summary: 'Галактический Совет запустил станцию «Эдем-9», где ксено-коты помогают космонавтам снимать стресс.',
-        fullText: '<p>В 3042 году человечество закрыло эпоху конфликтов и открыло орбитальный купол «Эдем-9» в тени колец Сатурна.</p><p>В биомах с низкой гравитацией живут эмпатичные ксено-коты с Альфы Центавра. Они улавливают уровень стресса у пилотов и подбирают частоту мурлыканья для отдыха.</p><blockquote>«После восьми месяцев в полете тебя встречают сразу три пушистых терапевта», — рассказал капитан Марк Вэнс.</blockquote><p>Отпуск на станции полностью бесплатен для всех колонистов и курьеров.</p><p>Каждая из двенадцати секций станции воссоздает уютные уголки Земли: от сосновых рощ с искусственным закатом до мягких лугов с теплой травой. В условиях пониженной гравитации пушистые обитатели могут плавно парить в воздухе, сами подлетая к уставшим путешественникам, чтобы устроиться у них на плечах.</p><p>По данным медицинской службы Содружества, всего три дня на «Эдеме-9» полностью восстанавливают сон и настроение даже после самых сложных экспедиций к внешним рубежам галактики.</p>'
+        translations: {
+            ru: {
+                title: 'На орбите Сатурна открыли первый межгалактический заповедник обнимашек',
+                summary: 'Галактический Совет запустил станцию «Эдем-9», где ксено-коты помогают космонавтам снимать стресс.',
+                fullText: '<p>В 3042 году человечество закрыло эпоху конфликтов и открыло орбитальный купол «Эдем-9» в тени колец Сатурна.</p><p>В биомах с низкой гравитацией живут эмпатичные ксено-коты с Альфы Центавра. Они улавливают уровень стресса у пилотов и подбирают частоту мурлыканья для отдыха.</p><blockquote>«После восьми месяцев в полете тебя встречают сразу три пушистых терапевта», — рассказал капитан Марк Вэнс.</blockquote><p>Отпуск на станции полностью бесплатен для всех колонистов и курьеров.</p>'
+            },
+            en: {
+                title: 'First Intergalactic Cuddle Sanctuary Opens in Saturn’s Orbit',
+                summary: 'The Galactic Council has launched Station Eden-9, where xeno-cats help astronauts relieve stress.',
+                fullText: '<p>In 3042, humanity closed the era of conflicts and opened the orbital dome Eden-9 in the shadow of Saturn’s rings.</p><p>Empathetic xeno-cats from Alpha Centauri live in low-gravity biomes, matching their purring frequencies to pilots’ stress levels.</p><blockquote>"After eight months in flight, three fluffy therapists greet you at once," said Captain Mark Vance.</blockquote><p>Vacations on the station are completely free for all colonists and couriers.</p>'
+            },
+            lore: {
+                langLabel: 'Песнь Эдема-9',
+                title: '✨ Lumi-Kora Saturnia: Aether-Felis Sanctum Eden-9 ✨',
+                summary: 'Sol-Pax Concilium openia Eden-9 orbita, ubi xeno-felis purr-harmonia piloti-stress dissolvia.',
+                fullText: '<p><em>[Хроника Света Эдема-9]:</em></p><p>Anno 3042 Sol-Terra pax-era celebrata est. Supra Saturnia-annuli, kupola <strong>Eden-9</strong> lumina-porta aperuit.</p><p>Alpha-Centauri xeno-felis in mikro-gravitas volitant et purr-resonantia ad animam piloti mittunt.</p><blockquote>«Post octo menses in astris, tres felis-therapeutae te amplexant», — dixit Kapitan Mark Vance.</blockquote>'
+            }
+        }
     },
     {
         id: 2,
@@ -30,11 +45,26 @@ const articles = [
         bannerClass: 'bg-kindness-2',
         emoji: '🌳🎶🍭',
         bannerLabel: 'Новое Вега',
-        title: 'Биологи вывели поющие деревья, на ветвях которых растут теплые круассаны',
         date: '27 декабря 3042',
         baseReactions: { fire: 22, laugh: 11, wow: 34, love: 61, epic: 4 },
-        summary: 'Гибридные секвойи встречают рассвет мелодией арфы и угощают прохожих свежей выпечкой.',
-        fullText: '<p>Ученые планеты Новое Вега завершили проект «Сладкое Утро», скрестив ДНК секвой с полезными микроорганизмами.</p><p>К семи утра на ветвях созревают стручки с горячими круассанами, а ветер заставляет листья звучать как струнная арфа.</p><blockquote>«Теперь достаточно выйти в парк по пути на работу и сорвать завтрак с ветки», — отметила доктор Элена Росс.</blockquote><p>Внутри каждого стручка поддерживается идеальная температура около пятидесяти градусов, поэтому тесто остается пышным и хрустящим до самого полудня. В зависимости от сорта дерева начинка может быть шоколадной, ванильной или с лесной ягодой.</p><p>Первую аллею из ста таких деревьев уже высадили в центральном сквере столицы, а к весне саженцы планируют отправить на соседние терраформированные планеты.</p>'
+        translations: {
+            ru: {
+                title: 'Биологи вывели поющие деревья, на ветвях которых растут теплые круассаны',
+                summary: 'Гибридные секвойи встречают рассвет мелодией арфы и угощают прохожих свежей выпечкой.',
+                fullText: '<p>Ученые планеты Новое Вега завершили проект «Сладкое Утро», скрестив ДНК секвой с полезными микроорганизмами.</p><p>К семи утра на ветвях созревают стручки с горячими круассанами, а ветер заставляет листья звучать как струнная арфа.</p><blockquote>«Теперь достаточно выйти в парк по пути на работу и сорвать завтрак с ветки», — отметила доктор Элена Росс.</blockquote>'
+            },
+            en: {
+                title: 'Biologists Breed Singing Trees That Grow Warm Croissants on Their Branches',
+                summary: 'Hybrid sequoias greet the dawn with harp melodies and treat passersby to fresh pastries.',
+                fullText: '<p>Scientists on New Vega have completed Project Sweet Morning by splicing sequoia DNA with beneficial micro-flora.</p><p>By 7 AM, pods of warm croissants ripen on the branches while the breeze makes the leaves resonate like a harp.</p><blockquote>"Now you just walk through the park and pick breakfast right off a branch," noted Dr. Elena Ross.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Гармония Веги',
+                title: '🎶 Arbor-Melodia Nova Vega: Dulcis-Panis in Ramis 🥐',
+                summary: 'Bio-artifices Sequoia-harpa creaverunt, quae aurora-canto et calidis panis viatores donant.',
+                fullText: '<p><em>[Запись Био-Сада Новой Веги]:</em></p><p>Proiectum <strong>«Dulcis Aurora»</strong> completum est. Hora septima in ramis siliquae cum calidis panis maturescunt, dum ventus folia quasi harpa-chorda tangit.</p><blockquote>«Nunc in horto ambula et ientaculum de ramo carpe», — cantavit Doctora Elena Ross.</blockquote>'
+            }
+        }
     },
     {
         id: 3,
@@ -43,11 +73,26 @@ const articles = [
         bannerClass: 'bg-kindness-3',
         emoji: '🤖💃🏆',
         bannerLabel: 'Пояс Астероидов',
-        title: 'Роботы-уборщики выиграли галактический чемпионат по бальным танцам',
         date: '24 декабря 3042',
         baseReactions: { fire: 31, laugh: 18, wow: 15, love: 52, epic: 29 },
-        summary: 'Автоматоны модели «Чистюля-Х» освоили венский вальс в невесомости между сменами.',
-        fullText: '<p>Сенсацией Кубка Содружества стал дуэт ремонтных дроидов с шахтерской станции Церера.</p><p>В свободное время роботы изучили архивы земной культуры и отрепетировали вальс в грузовом шлюзе.</p><blockquote>«Два трехметровых сварщика исполнили танец безупречно», — заявил председатель жюри Лиам Чен.</blockquote><p>Призовые кредиты дроиды перевели в фонд ремонта старых тостеров.</p><p>Для выступления механики станции отполировали титановые корпуса конкурсантов до зеркального блеска и повязали им бархатные бабочки. Высокая точность промышленных гироскопов позволила роботам выполнять сложнейшие синхронные вращения без единой ошибки.</p><p>После финала руководство Цереры объявило, что теперь по пятницам в главном ангаре станции будут проходить открытые танцевальные вечера для всех желающих.</p>'
+        translations: {
+            ru: {
+                title: 'Роботы-уборщики выиграли галактический чемпионат по бальным танцам',
+                summary: 'Автоматоны модели «Чистюля-Х» освоили венский вальс в невесомости между сменами.',
+                fullText: '<p>Сенсацией Кубка Содружества стал дуэт ремонтных дроидов с шахтерской станции Церера.</p><p>В свободное время роботы изучили архивы земной культуры и отрепетировали вальс в грузовом шлюзе.</p><blockquote>«Два трехметровых сварщика исполнили танец безупречно», — заявил председатель жюри Лиам Чен.</blockquote>'
+            },
+            en: {
+                title: 'Cleaning Robots Win Galactic Ballroom Dancing Championship',
+                summary: 'CleanBot-X automatons mastered the Viennese Waltz in zero gravity between shifts.',
+                fullText: '<p>A duo of repair droids from Ceres mining station became the sensation of the Commonwealth Cup.</p><p>In their spare time, the robots studied Earth culture archives and rehearsed the waltz in a cargo airlock.</p><blockquote>"Two three-meter welders performed the dance flawlessly," said jury chairman Liam Chen.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Код Цереры',
+                title: '🤖 Mech-Valtz Victoria: Automata «Puri-X» in Astra-Choro 🏆',
+                summary: 'Droides stationis Ceres inter labores gravitas-valtz didicerunt et tropaeum galaxiae vicerunt.',
+                fullText: '<p><em>[Протокол Кубка Содружества]:</em></p><p>Duo droides reparatores de <strong>Ceres-Station</strong> sensatio facti sunt. Gyroscopia industrialia rotationes sine errore perfecerunt.</p><blockquote>«Duo fabri tri-metrales saltationem perfecte egerunt», — dixit Praeses Liam Chen.</blockquote>'
+            }
+        }
     },
     {
         id: 4,
@@ -56,11 +101,26 @@ const articles = [
         bannerClass: 'bg-cyberpunk',
         emoji: '🦾👁️🍜',
         bannerLabel: 'Cyber-Optics v2.0',
-        title: 'Корпорация «БиоТех» отозвала глазные импланты из-за встроенной рекламы лапши',
         date: '29 декабря 2077',
         baseReactions: { fire: 45, laugh: 73, wow: 21, love: 3, epic: 12 },
-        summary: 'При попытке моргнуть в бюджетной оптике «Око-Lite» запускается ролик уличной закусочной.',
-        fullText: '<p>Хакеры взломали сервер обновлений бюджетных глазных имплантов «Око-Lite v2.4», встроив туда невыключаемую рекламу.</p><p>При каждом двойном моргании перед глазами появляется баннер закусочной «Дядюшка Вонг».</p><blockquote>«Чуть не врезался в мусоровоз из-за акции на рамен», — жалуется курьер Джек.</blockquote><p>Техподдержка посоветовала клиентам моргать по очереди каждым глазом до выхода патча.</p><p>Помимо всплывающего баннера, взломанная прошивка принудительно включает в слуховом кодеке бодрую мелодию закусочной на максимальной громкости. Отключить звук можно только после просмотра пятнадцатисекундного ролика с рецептом острого бульона.</p><p>Подпольные рипердоки в нижних кварталах уже организовали круглосуточную очередь на ручную перепрошивку оптики, но берут за работу вдвое дороже стоимости самих глаз.</p>'
+        translations: {
+            ru: {
+                title: 'Корпорация «БиоТех» отозвала глазные импланты из-за встроенной рекламы лапши',
+                summary: 'При попытке моргнуть в бюджетной оптике «Око-Lite» запускается ролик уличной закусочной.',
+                fullText: '<p>Хакеры взломали сервер обновлений бюджетных глазных имплантов «Око-Lite v2.4», встроив туда невыключаемую рекламу.</p><p>При каждом двойном моргании перед глазами появляется баннер закусочной «Дядюшка Вонг».</p><blockquote>«Чуть не врезался в мусоровоз из-за акции на рамен», — жалуется курьер Джек.</blockquote>'
+            },
+            en: {
+                title: 'BioTech Recalls Ocular Implants Over Unskippable Noodle Ads',
+                summary: 'Blinking twice in budget Oko-Lite optics triggers a street food commercial.',
+                fullText: '<p>Netrunners breached the firmware server for budget Oko-Lite v2.4 ocular implants, injecting unskippable adware.</p><p>Every double-blink flashes a pop-up banner for Uncle Wong’s Noodle Stand across the user’s HUD.</p><blockquote>"Almost crashed into a garbage truck over a ramen promo," complained courier Jack.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Сленг Найт-Сити',
+                title: '🦾 BioTech Recall: Oko-Lite Optics Hijacked by Ramen Adware 🍜',
+                summary: 'Netrunners cracked budget Kiroshi-clones: double-blink triggers Uncle Wong noodle spam in HUD, choom.',
+                fullText: '<p><em>[Перехват Сети Найт-Сити // Узел Уотсон]:</em></p><p>Some slick netrunners flatlined <strong>BioTech’s</strong> update daemon and injected unskippable ad-ware straight into Oko-Lite v2.4 firmware.</p><blockquote>«Almost zeroed myself into a corpo trash-hauler ‘cause of a 2-for-1 ramen pop-up in my Kiroshis, choom!» — flatlined courier Jack.</blockquote>'
+            }
+        }
     },
     {
         id: 5,
@@ -69,11 +129,26 @@ const articles = [
         bannerClass: 'bg-cyberpunk-2',
         emoji: '☕⚡🦿',
         bannerLabel: 'Апгрейд «Бариста»',
-        title: 'Наемники массово меняют клинки в руках на встроенные кофемашины',
         date: '26 декабря 2077',
         baseReactions: { fire: 64, laugh: 48, wow: 19, love: 15, epic: 27 },
-        summary: 'Новый модуль варит эспрессо за 8 секунд за счет тепла от перегрева нейропроцессора.',
-        fullText: '<p>В Найт-Сити набирают популярность титановые бойлеры в предплечьях вместо боевых лезвий.</p><p>Система использует тепло от разгона процессора и подает горячий кофе из скрытого сопла в запястье.</p><blockquote>«Теперь в засаде вся команда пьет свежий эспрессо», — рассказывает наемник Виктор Кейн.</blockquote><p>Капсулы с молотой арабикой загружаются в герметичный отсек на локте, а встроенный фильтр очищает даже дождевую воду из уличных стоков. При максимальной нагрузке на нейросеть напиток готовится быстрее, чем в любой кофейне корпоративного центра.</p><p>Единственным минусом модификации мастера называют клапан сброса пара: при резком выбросе адреналина рука может случайно обдать кипятком воротник куртки.</p>'
+        translations: {
+            ru: {
+                title: 'Наемники массово меняют клинки в руках на встроенные кофемашины',
+                summary: 'Новый модуль варит эспрессо за 8 секунд за счет тепла от перегрева нейропроцессора.',
+                fullText: '<p>В Найт-Сити набирают популярность титановые бойлеры в предплечьях вместо боевых лезвий.</p><p>Система использует тепло от разгона процессора и подает горячий кофе из скрытого сопла в запястье.</p><blockquote>«Теперь в засаде вся команда пьет свежий эспрессо», — рассказывает наемник Виктор Кейн.</blockquote>'
+            },
+            en: {
+                title: 'Mercenaries Swap Mantis Blades for Built-In Espresso Machines',
+                summary: 'New forearm module brews coffee in 8 seconds using heat from an overclocked neuroprocessor.',
+                fullText: '<p>Titanium forearm boilers are replacing combat blades across Night City.</p><p>The cyberware harvests heat from processor overclocking and dispenses fresh espresso from a wrist nozzle.</p><blockquote>"Now the whole squad drinks hot espresso during stakeouts," says merc Victor Kane.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Сленг Найт-Сити',
+                title: '☕ Chrome Upgrade: Solos Swapping Mantis Blades for Wrist-Espresso 🦾',
+                summary: 'New ripper-mod uses overclocked neuro-deck heat to brew synth-caff in 8 secs flat, no eddies wasted.',
+                fullText: '<p><em>[Сводка Рипердоков // Кабуки]:</em></p><p>Night City solos are ditching Mantis Blades for titanium forearm boilers. Overclock your cyberdeck, bleed the heat, and pull a shot right from your wrist-nozzle.</p><blockquote>«Whole crew’s sipping preem espresso mid-gig while Arasaka gonks freeze outside», — solo Victor Kane.</blockquote>'
+            }
+        }
     },
     {
         id: 6,
@@ -82,11 +157,26 @@ const articles = [
         bannerClass: 'bg-cyberpunk-3',
         emoji: '💾🧠🥐',
         bannerLabel: 'Сбой нейро-чипа',
-        title: 'Хакер по ошибке загрузил в чип поваренную книгу XIX века вместо кодов банка',
         date: '22 декабря 2077',
         baseReactions: { fire: 29, laugh: 88, wow: 14, love: 9, epic: 11 },
-        summary: 'Вместо взлома сейфа нетраннер до утра запекал рябчиков в сметане.',
-        fullText: '<p>Ограбление сорвалось из-за перепутанной маркировки на черном рынке носителей данных.</p><p>Вместо утилит взлома в память нетраннера записался кулинарный сборник 1861 года.</p><blockquote>«Он стоял у блока питания и пытался взбить гоголь-моголь», — говорится в отчете охраны.</blockquote><p>После подключения чипа взломщик начисто забыл синтаксис сетевых протоколов, но обрел энциклопедические познания в старинных мерах веса вроде золотников и фунтов. Всю ночь он провел на корпоративной кухне этажом ниже, пытаясь раздобыть медный таз для варенья.</p><p>Учитывая, что счета банка не пострадали, служба безопасности не стала вызывать полицию, а руководство предложило хакеру место шеф-повара в закрытом ресторане.</p>'
+        translations: {
+            ru: {
+                title: 'Хакер по ошибке загрузил в чип поваренную книгу XIX века вместо кодов банка',
+                summary: 'Вместо взлома сейфа нетраннер до утра запекал рябчиков в сметане.',
+                fullText: '<p>Ограбление сорвалось из-за перепутанной маркировки на черном рынке носителей данных.</p><p>Вместо утилит взлома в память нетраннера записался кулинарный сборник 1861 года.</p><blockquote>«Он стоял у блока питания и пытался взбить гоголь-моголь», — говорится в отчете охраны.</blockquote>'
+            },
+            en: {
+                title: 'Netrunner Accidentally Slots 19th-Century Cookbook Instead of Bank ICE-Breakers',
+                summary: 'Instead of cracking the vault, the hacker spent until dawn roasting grouse in sour cream.',
+                fullText: '<p>A major heist failed due to mislabeled shards on the black market.</p><p>Instead of breach protocols, an 1861 culinary encyclopedia uploaded straight into the netrunner’s wetware.</p><blockquote>"He was standing by the server rack trying to whisk eggnog," the security report states.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Сленг Найт-Сити',
+                title: '💾 Shard Glitch: Netrunner Slotted 1861 Cookbook Instead of Bank Daemons 🧠',
+                summary: 'Black-market chip mix-up had a decker whipping gogol-mogol in Arasaka sub-basement instead of zeroing ICE.',
+                fullText: '<p><em>[Лог Службы Безопасности]:</em></p><p>Gonks at the Kabuki shard-market swapped the labels. Decker slotted an 1861 vintage recipe chip and completely forgot TCP/IP syntax.</p><blockquote>«Found him by the mainframe asking corpos for a copper jam-basin, choom», — SecOps log.</blockquote>'
+            }
+        }
     },
     {
         id: 7,
@@ -95,11 +185,26 @@ const articles = [
         bannerClass: 'bg-skyrim',
         emoji: '🐉🏔️🧀',
         bannerLabel: 'Вайтран • Тамриэль',
-        title: 'Стража Вайтрана запретила кричать «Фус Ро Да» в городе после инцидента на рынке',
         date: '29 Эры Солнца, 4Э 201',
         baseReactions: { fire: 58, laugh: 92, wow: 17, love: 8, epic: 65 },
-        summary: 'Ярл Балгруф ввел штраф 1000 септимов после того, как путник сдул с прилавка триста головок сыра.',
-        fullText: '<p>Применение ту’ума в стенах Вайтрана теперь карается крупным штрафом по указу ярла Балгруфа.</p><p>Заезжий Довакин случайно чихнул на рынке, отправив прилавок Белетора в полет до Драконьего Предела.</p><blockquote>«Я десять лет собирал эту коллекцию эйдарского сыра!», — пожаловался торговец Белетор.</blockquote><p>Взрывной волной с площади также смело повозку с капустой, два мешка соли и вывеску «Гарцующей кобылы». Местные жители весь вечер собирали уцелевшие головки сыра с крыш соседних домов и крепостной стены.</p><p>Теперь у главных ворот города дежурят усиленные патрули с восковыми затычками для ушей, которым приказано немедленно штрафовать любого, кто начнет громко откашливаться на драконьем наречии.</p>'
+        translations: {
+            ru: {
+                title: 'Стража Вайтрана запретила кричать «Фус Ро Да» в городе после инцидента на рынке',
+                summary: 'Ярл Балгруф ввел штраф 1000 септимов после того, как путник сдул с прилавка триста головок сыра.',
+                fullText: '<p>Применение ту’ума в стенах Вайтрана теперь карается крупным штрафом по указу ярла Балгруфа.</p><p>Заезжий Довакин случайно чихнул на рынке, отправив прилавок Белетора в полет до Драконьего Предела.</p><blockquote>«Я десять лет собирал эту коллекцию эйдарского сыра!», — пожаловался торговец Белетор.</blockquote>'
+            },
+            en: {
+                title: 'Whiterun Guards Ban "Fus Ro Dah" Shouts Inside City Walls After Market Incident',
+                summary: 'Jarl Balgruuf issued a 1,000-septim fine after a traveler blasted 300 cheese wheels off a stall.',
+                fullText: '<p>Using the Thu’um within Whiterun is now punishable by a steep fine under Jarl Balgruuf’s decree.</p><p>A visiting Dragonborn accidentally sneezed at the market, launching Belethor’s stall toward Dragonsreach.</p><blockquote>"I spent ten years collecting those Eidar cheese wheels!" complained merchant Belethor.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Довазул (Язык драконов)',
+                title: '🐉 FUS RO DAH! Jarl Balgruuf Dovah-Thu’um Whiterun Krosis 🧀',
+                summary: 'Dovahkiin Thu’um-sneeze Belethor Eidar-cheese Dragonsreach-vol! 1000 Septim-maar!',
+                fullText: '<p><em>[Указ на языке Довазул, прибитый к воротам Вайтрана]:</em></p><p><strong>«FUS RO DAH — KROSIS!»</strong> Dovahkiin Thu’um in Whiterun-heim запрещён по воле Jarl Balgruuf!</p><blockquote>«Drem Yol Lok! Три сотни Eidar-сыра улетели в небо над Dragonsreach!» — кричал торговец Белетор.</blockquote>'
+            }
+        }
     },
     {
         id: 8,
@@ -108,11 +213,26 @@ const articles = [
         bannerClass: 'bg-skyrim-2',
         emoji: '💀⚔️📜',
         bannerLabel: 'Ветреный Пик',
-        title: 'Драугры Ветреного Пика объявили забастовку и требуют оплаты за охрану сундуков',
         date: '25 Эры Солнца, 4Э 201',
         baseReactions: { fire: 41, laugh: 79, wow: 23, love: 6, epic: 54 },
-        summary: 'Древние норды отказались вылезать из саркофагов ради охраны трех септимов и железного кинжала.',
-        fullText: '<p>У входа в курган Ветреный Пик путников встретила табличка «Закрыто на переучет».</p><p>Профсоюз драугров заявил, что инфляция обесценила содержимое урн, а свечи приходится зажигать за свой счет.</p><blockquote>«Ради трех золотых мы не станем ловить огненные шары магов», — пояснил драугр-палач.</blockquote><p>По словам древних воинов, за последние столетия искатели приключений вынесли из залов все ценные реликвии, оставив в погребальных сундуках только льняную ткань, пару отмычек и старые сыромятные сапоги.</p><p>Пока власти Фолкрита и Коллегия Винтерхолда не согласуют достойный фонд оплаты охраны, вход в залы с головоломками закрыт, а стража кургана проводит только платные обзорные экскурсии.</p>'
+        translations: {
+            ru: {
+                title: 'Драугры Ветреного Пика объявили забастовку и требуют оплаты за охрану сундуков',
+                summary: 'Древние норды отказались вылезать из саркофагов ради охраны трех септимов и железного кинжала.',
+                fullText: '<p>У входа в курган Ветреный Пик путников встретила табличка «Закрыто на переучет».</p><p>Профсоюз драугров заявил, что инфляция обесценила содержимое урн, а свечи приходится зажигать за свой счет.</p><blockquote>«Ради трех золотых мы не станем ловить огненные шары магов», — пояснил драугр-палач.</blockquote>'
+            },
+            en: {
+                title: 'Bleak Falls Barrow Draugr Go on Strike, Demand Pay for Guarding Chests',
+                summary: 'Ancient Nords refuse to leave their sarcophagi to guard three septims and an iron dagger.',
+                fullText: '<p>Travelers arriving at Bleak Falls Barrow were greeted by a "Closed for Inventory" sign.</p><p>The Draugr Union stated that inflation has devalued burial urns while they still pay for their own candles.</p><blockquote>"For three gold coins, we aren’t catching mages’ fireballs," explained a Draugr Scourge.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Древний Нордский',
+                title: '💀 Sovngarde-Krosis! Draugr Bleak-Falls-Barrow Septim-Maar 📜',
+                summary: 'Dovah-undead sarcophagus-drem! Три септима и железный кинжал — krosis-плата за охрану урн!',
+                fullText: '<p><em>[Руническая табличка у входа в Ветреный Пик]:</em></p><p><strong>«UNSLAAD KROSIS!»</strong> Древние воины Исграмора закрыли залы головоломок до пополнения сундуков.</p><blockquote>«Ловить Yol-Toor-Shul за три септима и льняную ткань — не по чести нордов!» — рычал Драугр-Палач.</blockquote>'
+            }
+        }
     },
     {
         id: 9,
@@ -121,24 +241,54 @@ const articles = [
         bannerClass: 'bg-skyrim-3',
         emoji: '🦍❄️🧗',
         bannerLabel: 'Высокий Хротгар',
-        title: 'Ледяной тролль с 7000 ступеней открыл платные курсы альпинизма для путников',
         date: '20 Эры Солнца, 4Э 201',
         baseReactions: { fire: 37, laugh: 66, wow: 18, love: 33, epic: 49 },
-        summary: 'Вместо нападения монстр проверяет наличие теплых сапог и за 50 золотых подсаживает на уступы.',
-        fullText: '<p>Снежный тролль на пути к Седобородым сменил род деятельности и стал горным проводником.</p><p>За пару окороков оленины он расчищает сугробы и отгоняет ледяных привидений.</p><blockquote>«Он потрогал мои сапоги, выдал тулуп и подсадил на склон», — рассказал паломник из Айварстеда.</blockquote><p>На середине подъема гигант оборудовал уютный привал с костром, поставил указатель «Горный сервис» и следит, чтобы новички пятого уровня не замерзли в метель по дороге к вершине.</p><p>По слухам, дело пошло настолько успешно, что на прошлой неделе тролль спустился в Рифтен и заказал у местных мастеров кожаный жилет с карманами для золота и монокль.</p>'
+        translations: {
+            ru: {
+                title: 'Ледяной тролль с 7000 ступеней открыл платные курсы альпинизма для путников',
+                summary: 'Вместо нападения монстр проверяет наличие теплых сапог и за 50 золотых подсаживает на уступы.',
+                fullText: '<p>Снежный тролль на пути к Седобородым сменил род деятельности и стал горным проводником.</p><p>За пару окороков оленины он расчищает сугробы и отгоняет ледяных привидений.</p><blockquote>«Он потрогал мои сапоги, выдал тулуп и подсадил на склон», — рассказал паломник из Айварстеда.</blockquote>'
+            },
+            en: {
+                title: 'Frost Troll on the 7,000 Steps Opens Paid Mountaineering Courses for Pilgrims',
+                summary: 'Instead of attacking, the beast checks for warm boots and boosts climbers up ledges for 50 gold.',
+                fullText: '<p>The snow troll on the path to the Greybeards has switched careers to become a mountain guide.</p><p>For two haunches of venison, he clears snowdrifts and chases away ice wraiths.</p><blockquote>"He checked my boots, handed me a sheepskin coat, and boosted me up the ridge," said an Ivarstead pilgrim.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Рёв Высокого Хротгара',
+                title: '🦍 Strunmah-Troll 7000 Steps: Gold-Septim High-Hrothgar Guide ❄️',
+                summary: 'Iiz-Slen-Nus! Тролль Седобородых берёт 50 септимов и окорок оленины за подъём к Высокому Хротгару!',
+                fullText: '<p><em>[Записка паломника из Айварстеда]:</em></p><p>На полпути к <strong>High Hrothgar</strong> снежный зверь поставил костёр и табличку «50 Septims». Проверил сапоги и подсадил на уступ.</p><blockquote>«Грр-вульд! Нет тёплых сапог — сиди у костра!» — прорычал проводник.</blockquote>'
+            }
+        }
     },
-	{
+    {
         id: 10,
         category: 'kindness',
         categoryName: 'Вселенная Добра',
         bannerClass: 'bg-kindness',
         emoji: '🎄✨🚀',
         bannerLabel: 'Эдем-9 • Новый год',
-        title: 'Межзвёздные курьеры запустили бесплатную экспресс-доставку забытых новогодних подарков',
         date: '30 декабря 3042',
         baseReactions: { fire: 38, laugh: 14, wow: 27, love: 95, epic: 19 },
-        summary: 'Крылатые фрегаты Содружества перешли на круглосуточное дежурство, чтобы ни один житель окраинных колоний не остался без сюрприза.',
-        fullText: '<p>В преддверии смены галактического цикла Служба Добрых Дел открыла горячую линию для тех, кто не успел вовремя отправить посылку близким.</p><p>Специальные световые катера доставляют подарки в любую точку сектора за считанные минуты, оставляя за собой шлейф из золотистых искр.</p><blockquote>«Вчера мы везли банку земляничного варенья на далёкий маяк, и ради этого целый крейсер уступил нам гиперпространственный коридор», — улыбается пилот-волонтёр Ариэль.</blockquote><p>К каждой посылке экипажи бесплатно прикладывают тёплую открытку с голограммой северного сияния и порцию горячего какао в термокапсуле.</p><p>По данным координационного центра, за последние сутки курьеры уже вручили более миллиона посылок, а на орбите каждой планеты выстроились хороводы из светящихся навигационных буёв.</p>'
+        translations: {
+            ru: {
+                title: 'Межзвёздные курьеры запустили бесплатную экспресс-доставку забытых новогодних подарков',
+                summary: 'Крылатые фрегаты Содружества перешли на круглосуточное дежурство, чтобы ни один житель окраинных колоний не остался без сюрприза.',
+                fullText: '<p>В преддверии смены галактического цикла Служба Добрых Дел открыла горячую линию для тех, кто не успел вовремя отправить посылку близким.</p><p>Специальные световые катера доставляют подарки в любую точку сектора за считанные минуты, оставляя за собой шлейф из золотистых искр.</p><blockquote>«Вчера мы везли банку земляничного варенья на далёкий маяк, и ради этого целый крейсер уступил нам гиперпространственный коридор», — улыбается пилот-волонтёр Ариэль.</blockquote>'
+            },
+            en: {
+                title: 'Interstellar Couriers Launch Free Express Delivery for Forgotten New Year Gifts',
+                summary: 'Winged Commonwealth frigates are on 24/7 duty so no outer-colony resident misses a holiday surprise.',
+                fullText: '<p>Ahead of the galactic cycle turnover, the Good Deeds Service opened a hotline for anyone who missed sending holiday parcels on time.</p><p>Light-speed cutters deliver gifts across the sector in minutes, leaving trails of golden sparks.</p><blockquote>"Yesterday we delivered strawberry jam to a distant lighthouse, and a cruiser yielded its hyperspace lane for us," smiled pilot Ariel.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Новогодний Эсперанто',
+                title: '🎄 Stella-Cursores: Donum-Nova-Anno Gratis per Galaxiam 🚀',
+                summary: 'Naves lucis Sol-Confoederationis dona oblita ad colonias extremas cum scintillis aureis portant.',
+                fullText: '<p><em>[Праздничный вестник Содружества]:</em></p><p>Ante novum cyclum galacticum, <strong>Cursores Bonitatis</strong> dona ad omnes planetas gratis mittunt.</p><blockquote>«Pro vase fragariae ad pharum remotum, navis praetoria viam hyper-spatium nobis cessit!» — ridet pilota Ariel.</blockquote>'
+            }
+        }
     },
     {
         id: 11,
@@ -147,11 +297,26 @@ const articles = [
         bannerClass: 'bg-cyberpunk',
         emoji: '🎄🦾💡',
         bannerLabel: 'Найт-Сити • 2077',
-        title: 'Уличные рипердоки запустили акцию по прошивке киберпротезов на режим новогодней гирлянды',
         date: '30 декабря 2077',
         baseReactions: { fire: 71, laugh: 84, wow: 32, love: 18, epic: 29 },
-        summary: 'Наёмники и курьеры массово перепрошивают оптику и титановые руки, превращая ночные кварталы в неоновый карнавал.',
-        fullText: '<p>В нижних уровнях Найт-Сити резко вырос спрос на праздничный апгрейд аугментаций: подпольные мастера устанавливают в хромированные конечности синхронизированные диоды.</p><p>При подключении к локальной сети района протезы прохожих начинают мерцать в такт синтезаторным ремиксам старых рождественских мелодий.</p><blockquote>«Главное — не включать режим стробоскопа в перестрелке, иначе прицел сбивается», — предупреждает рипердок Док.</blockquote><p>Одновременно группа уличных нетраннеров взломала уличные вендинговые автоматы мегакорпораций, заставив их выдавать синтетические мандарины с ароматом настоящей хвои за один евродоллар.</p><p>Служба безопасности города попыталась отключить праздничную прошивку удалённо, но хакеры замаскировали её под критическое обновление драйверов для кофемашин.</p>'
+        translations: {
+            ru: {
+                title: 'Уличные рипердоки запустили акцию по прошивке киберпротезов на режим новогодней гирлянды',
+                summary: 'Наёмники и курьеры массово перепрошивают оптику и титановые руки, превращая ночные кварталы в неоновый карнавал.',
+                fullText: '<p>В нижних уровнях Найт-Сити резко вырос спрос на праздничный апгрейд аугментаций: подпольные мастера устанавливают в хромированные конечности синхронизированные диоды.</p><p>При подключении к локальной сети района протезы прохожих начинают мерцать в такт синтезаторным ремиксам старых рождественских мелодий.</p><blockquote>«Главное — не включать режим стробоскопа в перестрелке, иначе прицел сбивается», — предупреждает рипердок Док.</blockquote>'
+            },
+            en: {
+                title: 'Street Ripperdocs Launch Holiday Firmware to Turn Cyberware into Neon Fairy Lights',
+                summary: 'Mercs and couriers are flashing their optics and chrome arms, turning dark alleys into a festive light show.',
+                fullText: '<p>Demand for festive cyberware mods has surged across Night City’s lower districts as back-alley ripperdocs wire synchronized LEDs into chrome limbs.</p><p>When synced to the local district net, prosthetics blink to synthwave remixes of classic holiday tunes.</p><blockquote>"Just don’t toggle strobe mode mid-firefight or your smart-link goes haywire," warns Ripperdoc Doc.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Неон-Жаргон 2077',
+                title: '🎄 Ripperdoc Holiday Mod: Chrome Limbs Flashed with Neon Fairy-LEDs 💡',
+                summary: 'Chooms in Watson syncing Gorilla Arms & Kiroshis to synth-carols; hacked vending machines spitting pine-tangerines for 1 eddie!',
+                fullText: '<p><em>[Бродкаст Подполья // Мегабашня H10]:</em></p><p>Back-alley rippers are pushing preem New Year firmware: sync your chrome to the district subnet and blink in neon RGB.</p><blockquote>«Don’t flip strobe-mode when lead’s flying, choom, or your smart-gun loses lock!» — Ripperdoc Doc.</blockquote>'
+            }
+        }
     },
     {
         id: 12,
@@ -160,14 +325,71 @@ const articles = [
         bannerClass: 'bg-skyrim',
         emoji: '🎄❄️🍯',
         bannerLabel: 'Вайтран • Новый год',
-        title: 'Ярл Балгруф приказал нарядить ёлку у Златолиста камнями душ и запретил пускать к ней магов',
         date: '30 Эры Солнца, 4Э 201',
         baseReactions: { fire: 63, laugh: 96, wow: 24, love: 31, epic: 72 },
-        summary: 'Стража Вайтрана переведена на усиленный режим, чтобы защитить праздничное дерево от любителей огненных шаров после кружки мёда.',
-        fullText: '<p>На главной площади Вайтрана установили двадцатиметровую сосну, украшенную светящимися великими камнями душ и сушёными красными горноцветами.</p><p>Чтобы праздник не закончился пожаром, ярл Балгруф приставил к дереву караул с зачарованными щитами от магии разрушения.</p><blockquote>«В прошлом году один выпускник Коллегии решил зажечь свечи на ветках криком "Йол Тор Шул" — мы три дня тушили крышу Белетора», — напомнил начальник стражи.</blockquote><p>Тем временем в таверне «Гарцующая кобыла» уже заготовили рекордные запасы пряного эля, запечённых яблок и сладких рулетов для всех искателей приключений.</p><p>Даже Седобородые пообещали в полночь спустить с Высокого Хротгара торжественный шёпот, который вызовет над всем Скайримом разноцветное северное сияние.</p>'
+        translations: {
+            ru: {
+                title: 'Ярл Балгруф приказал нарядить ёлку у Златолиста камнями душ и запретил пускать к ней магов',
+                summary: 'Стража Вайтрана переведена на усиленный режим, чтобы защитить праздничное дерево от любителей огненных шаров после кружки мёда.',
+                fullText: '<p>На главной площади Вайтрана установили двадцатиметровую сосну, украшенную светящимися великими камнями душ и сушёными красными горноцветами.</p><p>Чтобы праздник не закончился пожаром, ярл Балгруф приставил к дереву караул с зачарованными щитами от магии разрушения.</p><blockquote>«В прошлом году один выпускник Коллегии решил зажечь свечи на ветках криком "Йол Тор Шул" — мы три дня тушили крышу Белетора», — напомнил начальник стражи.</blockquote>'
+            },
+            en: {
+                title: 'Jarl Balgruuf Orders Gildergreen Pine Decorated with Soul Gems, Bans Destruction Mages',
+                summary: 'Whiterun guards are on high alert to protect the festive tree from fireballs after a few mugs of mead.',
+                fullText: '<p>A twenty-meter pine adorned with glowing Grand Soul Gems and dried red mountain flowers now stands in Whiterun’s central square.</p><p>To prevent holiday fires, Jarl Balgruuf stationed guards with spell-warding shields around the tree.</p><blockquote>"Last year a Winterhold novice tried lighting the candles with Yol Toor Shul—we spent three days putting out Belethor’s roof," recalled the guard captain.</blockquote>'
+            },
+            lore: {
+                langLabel: 'Довазул (Язык драконов)',
+                title: '🎄 Jarl Balgruuf Soul-Gem Pine Whiterun: Yol-Toor-Shul Mages Banned! 🍯',
+                summary: 'Grand Soul-Gems Gildergreen-pine! Стража с щитами против Winterhold-магов после кружки Honningbrew-мёда!',
+                fullText: '<p><em>[Глашатай Драконьего Предела // Вечер Звезды]:</em></p><p><strong>«DREM YOL LOK, WHITERUN!»</strong> Двадцатиметровая сосна у Златолиста сияет Великими Камнями Душ, но магам Коллегии подход закрыт!</p><blockquote>«В прошлом году ученик крикнул YOL TOOR SHUL на свечи — крыша Белетора горела три дня!» — стража Вайтрана.</blockquote>'
+            }
+        }
     }
-
 ];
+
+// --- АВТООПРЕДЕЛЕНИЕ ЯЗЫКА РЕГИОНА И РЕЖИМ ОРИГИНАЛА ВСЕЛЕННОЙ ---
+function detectUserLanguage() {
+    const saved = localStorage.getItem('funnews_lang');
+    if (saved) return saved;
+    const navLang = (navigator.language || navigator.userLanguage || 'ru').toLowerCase();
+    return navLang.startsWith('ru') ? 'ru' : 'en';
+}
+
+let currentLang = detectUserLanguage();
+
+function getArticleText(article) {
+    if (!article.translations) return article;
+    return article.translations[currentLang] || article.translations['ru'];
+}
+
+function setLanguageMode(mode) {
+    currentLang = mode;
+    localStorage.setItem('funnews_lang', mode);
+    renderNews();
+    if (currentModalId && document.getElementById('article-modal').style.display === 'flex') {
+        openModal(currentModalId);
+    }
+    updateLangButtonUI();
+}
+
+function toggleLoreOriginal() {
+    const defaultRegionLang = (navigator.language || 'ru').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+    const nextMode = currentLang === 'lore' ? defaultRegionLang : 'lore';
+    setLanguageMode(nextMode);
+}
+
+function updateLangButtonUI() {
+    const btn = document.getElementById('lore-toggle-btn');
+    if (!btn) return;
+    if (currentLang === 'lore') {
+        btn.classList.add('active-radio');
+        btn.innerText = '🌍 Перевод региона';
+    } else {
+        btn.classList.remove('active-radio');
+        btn.innerText = '📜 Оригинал миров';
+    }
+}
 
 
 const categoryCounters = {};
@@ -216,18 +438,20 @@ function initUI() {
         <button class="btn" onclick="openModal('hero')">Читать полностью</button>
     `;
 
-    document.getElementById('ticker-list').innerHTML = [7, 4, 1, 8].map(id => {
+    document.getElementById('ticker-list').innerHTML = [12, 11, 10, 7].map(id => {
         const item = articles.find(a => a.id === id);
-        return `<span class="ticker-item" onclick="openModal(${item.id})">⚡ ${item.title}</span>`;
+        return `<span class="ticker-item" onclick="openModal(${item.id})">⚡ ${getArticleText(item).title}</span>`;
     }).join('');
 
     const savedTheme = localStorage.getItem('funnews_theme');
     const hour = new Date().getHours();
     const isDark = savedTheme ? savedTheme === 'dark' : (hour >= 20 || hour < 7);
     applyTheme(isDark);
+    updateLangButtonUI();
     updateWeather();
     renderNews();
 }
+
 
 function applyTheme(isDark) {
     document.body.classList.toggle('dark-theme', isDark);
@@ -274,9 +498,14 @@ function renderNews(filter = currentFilter) {
     currentFilter = filter;
     const q = document.getElementById('search-input').value.trim().toLowerCase();
     const container = document.getElementById('news-container');
-    let list = filter === 'all' ? articles : articles.filter(a => a.category === filter);
-    if (q) list = list.filter(a => a.title.toLowerCase().includes(q) || a.summary.toLowerCase().includes(q));
-	list.sort((a, b) => b.id - a.id);
+    let list = filter === 'all' ? [...articles] : articles.filter(a => a.category === filter);
+    if (q) {
+        list = list.filter(a => {
+            const t = getArticleText(a);
+            return t.title.toLowerCase().includes(q) || t.summary.toLowerCase().includes(q);
+        });
+    }
+    list.sort((a, b) => b.id - a.id);
     document.getElementById('results-count').innerText = `Показано новостей: ${list.length}`;
     if (!list.length) {
         container.innerHTML = `<div class="empty-state"><h3>Ничего не найдено 🛸</h3></div>`;
@@ -284,18 +513,20 @@ function renderNews(filter = currentFilter) {
     }
 
     container.innerHTML = list.map(a => {
+        const t = getArticleText(a);
         const counts = getArticleCounts(a);
         const total = Object.values(counts).reduce((s, v) => s + v, 0);
         const top = REACTION_TYPES.map(r => ({ e: r.emoji, c: counts[r.key] })).sort((x, y) => y.c - x.c).slice(0, 3).map(x => x.e).join('');
         const readMark = readArticles.includes(String(a.id)) ? '<span class="read-badge">✓ Прочитано</span>' : '';
+        const loreMark = (currentLang === 'lore' && t.langLabel) ? `<span class="read-badge">🗣️ ${t.langLabel}</span>` : '';
         return `<article class="card">
             <div class="media-box">
-                <img src="${a.autoImagePath}" alt="${a.title}" class="card-photo" onerror="this.parentElement.innerHTML='<div class=\\'fallback-banner ${a.bannerClass}\\'><span class=\\'emoji\\'>${a.emoji}</span><span class=\\'banner-label\\'>${a.bannerLabel}</span></div>'">
+                <img src="${a.autoImagePath}" alt="${t.title}" class="card-photo" onerror="this.parentElement.innerHTML='<div class=\\'fallback-banner ${a.bannerClass}\\'><span class=\\'emoji\\'>${a.emoji}</span><span class=\\'banner-label\\'>${a.bannerLabel}</span></div>'">
             </div>
             <div class="card-body">
-                <div class="card-meta"><span class="card-category">${a.categoryName}</span><span>${a.date}${readMark}</span></div>
-                <h2>${a.title}</h2>
-                <p>${a.summary}</p>
+                <div class="card-meta"><span class="card-category">${a.categoryName}</span><span>${a.date}${readMark}${loreMark}</span></div>
+                <h2>${t.title}</h2>
+                <p>${t.summary}</p>
                 <div class="card-footer">
                     <button class="read-more" onclick="openModal(${a.id})">Читать полностью &rarr;</button>
                     <div class="card-reactions-preview" onclick="openModal(${a.id})">${top} <span>${total}</span></div>
@@ -304,6 +535,7 @@ function renderNews(filter = currentFilter) {
         </article>`;
     }).join('');
 }
+
 
 document.querySelectorAll('#filters button').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -339,11 +571,12 @@ function openModal(id) {
     const data = id === 'hero' ? heroArticle : articles.find(a => a.id === id);
     if (!data) return;
 
-    const words = data.fullText.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length;
+    const t = getArticleText(data);
+    const words = t.fullText.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length;
     const mins = Math.max(1, Math.round(words / 180));
 
     document.getElementById('modal-cat').innerText = data.categoryName;
-    document.getElementById('modal-title').innerText = data.title;
+    document.getElementById('modal-title').innerText = t.title;
     document.getElementById('modal-date').innerText = `${data.date} • ~${mins} мин чтения`;
     document.getElementById('reading-progress').style.width = '0%';
 
@@ -358,11 +591,12 @@ function openModal(id) {
         ? `<img src="${data.autoImagePath}" class="modal-photo" onerror="this.parentElement.innerHTML='<div class=\\'fallback-banner ${data.bannerClass}\\'><span class=\\'emoji\\'>${data.emoji}</span></div>'">`
         : `<div class="fallback-banner ${data.bannerClass}"><span class="emoji">${data.emoji}</span></div>`;
 
-    document.getElementById('modal-text').innerHTML = data.fullText;
+    document.getElementById('modal-text').innerHTML = t.fullText;
     renderModalReactions(data);
     document.getElementById('article-modal').style.display = 'flex';
     document.getElementById('modal-scroll-area').scrollTop = 0;
 }
+
 
 function closeModal() {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -396,12 +630,13 @@ function toggleSpeech() {
         return;
     }
     const u = new SpeechSynthesisUtterance(`${document.getElementById('modal-title').innerText}. ${document.getElementById('modal-text').innerText}`);
-    u.lang = 'ru-RU';
+    u.lang = currentLang === 'en' ? 'en-US' : 'ru-RU';
     u.onend = u.onerror = () => { btn.classList.remove('speaking'); btn.innerText = '🔊 Прослушать новость'; };
     btn.classList.add('speaking');
     btn.innerText = '⏹️ Остановить';
     window.speechSynthesis.speak(u);
 }
+
 
 document.getElementById('modal-scroll-area').addEventListener('scroll', function() {
     const h = this.scrollHeight - this.clientHeight;

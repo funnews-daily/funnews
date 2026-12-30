@@ -390,3 +390,9 @@ footer { background: var(--bg-header); color: #a4b0be; text-align: center; paddi
     background: var(--primary);
     box-shadow: 0 0 12px rgba(255, 71, 87, 0.5);
 }
+/* Подсветка активного режима оригинала миров */
+#lore-toggle-btn.active-radio {
+    background: var(--primary);
+    box-shadow: 0 0 12px rgba(255, 71, 87, 0.5);
+}
+
