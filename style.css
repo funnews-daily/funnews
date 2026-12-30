@@ -395,4 +395,74 @@ footer { background: var(--bg-header); color: #a4b0be; text-align: center; paddi
     background: var(--primary);
     box-shadow: 0 0 12px rgba(255, 71, 87, 0.5);
 }
+/* Нативная реклама мультивселенной в сетке новостей */
+.ad-card {
+    grid-column: 1 / -1;
+    border-radius: 12px;
+    padding: 22px 28px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ad-badge {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 2px 8px;
+    border-radius: 4px;
+    opacity: 0.85;
+}
+
+.ad-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 720px;
+}
+
+.ad-icon {
+    font-size: 3.2rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.ad-text h3 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+}
+
+.ad-text p {
+    font-size: 0.92rem;
+    opacity: 0.92;
+    margin: 0;
+}
+
+.ad-btn {
+    background: #ffffff;
+    color: #1e133c;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.15s;
+}
+
+.ad-btn:hover {
+    transform: scale(1.04);
+}
 

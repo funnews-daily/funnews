@@ -425,6 +425,105 @@ const weatherForecasts = {
     ]
 };
 
+// --- НАТИВНАЯ РЕКЛАМА МИРОВ ---
+const WORLD_ADS = [
+    {
+        id: 'ad-kindness',
+        category: 'kindness',
+        bgClass: 'bg-kindness',
+        icon: '🐱🚀',
+        translations: {
+            ru: {
+                tag: 'Реклама • Курорты Эдема-9',
+                title: 'Устали от гравитации? Пушистая терапия на орбите Сатурна!',
+                desc: 'Первые 3 дня обнимашек с ксено-котами и безлимитный облепиховый чай — бесплатно по промокоду PURR3042.',
+                cta: 'Забронировать капсулу',
+                alertMsg: '✨ Промокод PURR3042 активирован! Свободный шаттл с орбиты Земли отправится через 12 минут.'
+            },
+            en: {
+                tag: 'Sponsored • Eden-9 Resorts',
+                title: 'Tired of Gravity? Fluffy Xeno-Cat Therapy in Saturn’s Orbit!',
+                desc: 'First 3 days of zero-G cuddles and unlimited sea-buckthorn tea free with promo code PURR3042.',
+                cta: 'Book a Pod',
+                alertMsg: '✨ Promo code PURR3042 activated! Next shuttle from Earth orbit departs in 12 minutes.'
+            },
+            lore: {
+                tag: 'Anuntio • Eden-9',
+                title: '✨ Aether-Felis Therapia in Orbita Saturnia! ✨',
+                desc: 'Tres dies amplexus gratis cum codice PURR3042. Sol-Pax Concilium approbat!',
+                cta: 'Volare ad Eden-9',
+                alertMsg: '✨ Codex PURR3042 acceptus est! Navis lucis parata est.'
+            }
+        }
+    },
+    {
+        id: 'ad-cyberpunk',
+        category: 'cyberpunk',
+        bgClass: 'bg-cyberpunk',
+        icon: '🦾🍜',
+        translations: {
+            ru: {
+                tag: 'Реклама • Арасака & Дядюшка Вонг',
+                title: 'Импланты «Око-Lite v2.5» — теперь всего 2 рекламных ролика при моргании!',
+                desc: 'Оформите кредит под 400% годовых и получите пожизненную подписку на синтетический рамен в подарок.',
+                cta: 'Установить в кредит',
+                alertMsg: '⚠️ Ошибка нейросети: ваш счёт в банке Найт-Сити заблокирован, но мы уже записали вас в очередь к рипердоку!'
+            },
+            en: {
+                tag: 'Sponsored • Arasaka & Uncle Wong',
+                title: 'Oko-Lite v2.5 Optics — Now Only 2 Unskippable Ads Per Blink!',
+                desc: 'Sign up at 400% APR and get a lifetime subscription to synthetic ramen included.',
+                cta: 'Install on Credit',
+                alertMsg: '⚠️ Neural Link Error: Your Night City eddies balance is zero, but a back-alley ripperdoc is waiting!'
+            },
+            lore: {
+                tag: 'Net-Spam // Night City 2077',
+                title: '🦾 Chrome Deal: Oko-Lite v2.5 — Only 2 Ramen Ads Per Blink, Choom! 🍜',
+                desc: 'Zero eddies? No problem! 400% APR corpo-loan + free synth-noodles in Watson!',
+                cta: 'Chip In Now',
+                alertMsg: '⚠️ ICE Warning: Corpo debt-collectors dispatched to your Megabuilding!'
+            }
+        }
+    },
+    {
+        id: 'ad-skyrim',
+        category: 'skyrim',
+        bgClass: 'bg-skyrim',
+        icon: '🍯⚔️',
+        translations: {
+            ru: {
+                tag: 'Объявление • Лавка Белетора в Вайтране',
+                title: 'Куплю всё! Дорого! Особенно эйдарский сыр, драконьи кости и вашу душу!',
+                desc: 'Загляните в «Товары Белетора» на рыночной площади. Продал бы родную сестру, будь она у меня!',
+                cta: 'Поторговаться',
+                alertMsg: '💰 Белетор: «Отличная сделка! За этот мешок капусты и ржавый железный кинжал даю аж 4 септима!»'
+            },
+            en: {
+                tag: 'Notice • Belethor’s General Goods',
+                title: 'Everything’s for Sale! Eidar Cheese, Dragon Bones, Even Relatives!',
+                desc: 'Visit Belethor’s shop in Whiterun Market. If I had a sister, I’d sell her in a second!',
+                cta: 'Barter Now',
+                alertMsg: '💰 Belethor: "Do come back! For that cabbage and rusty iron dagger, I’ll give you 4 septims!"'
+            },
+            lore: {
+                tag: 'Tabula • Whiterun Market',
+                title: '🍯 Belethor-Mercator: Eidar-Cheese, Dovah-Bones & Septims! ⚔️',
+                desc: '«Si sororem haberem, venderem!» — Best deals in Whiterun-heim, Dovahkiin!',
+                cta: 'Septim-Trade',
+                alertMsg: '💰 Belethor: «Drem Yol Lok! 4 Septims for your iron dagger!»'
+            }
+        }
+    }
+];
+
+function triggerWorldAd(adId) {
+    const ad = WORLD_ADS.find(a => a.id === adId);
+    if (!ad) return;
+    const t = ad.translations[currentLang] || ad.translations['ru'];
+    alert(t.alertMsg);
+}
+
+
 let userVotes = JSON.parse(localStorage.getItem('funnews_votes') || '{}');
 let readArticles = JSON.parse(localStorage.getItem('funnews_read') || '[]');
 let currentFilter = 'all';
@@ -517,7 +616,24 @@ function renderNews(filter = currentFilter) {
         return;
     }
 
-    container.innerHTML = list.map(a => {
+    const matchingAds = filter === 'all' ? WORLD_ADS : WORLD_ADS.filter(ad => ad.category === filter);
+    const activeAd = matchingAds[Math.floor(Math.random() * matchingAds.length)];
+    const adText = activeAd ? (activeAd.translations[currentLang] || activeAd.translations['ru']) : null;
+    const adHtml = activeAd ? `
+        <div class="ad-card ${activeAd.bgClass}">
+            <span class="ad-badge">${adText.tag}</span>
+            <div class="ad-content">
+                <span class="ad-icon">${activeAd.icon}</span>
+                <div class="ad-text">
+                    <h3>${adText.title}</h3>
+                    <p>${adText.desc}</p>
+                </div>
+            </div>
+            <button class="ad-btn" onclick="triggerWorldAd('${activeAd.id}')">${adText.cta}</button>
+        </div>
+    ` : '';
+
+    const cardsHtml = list.map(a => {
         const t = getArticleText(a);
         const counts = getArticleCounts(a);
         const total = Object.values(counts).reduce((s, v) => s + v, 0);
@@ -538,8 +654,15 @@ function renderNews(filter = currentFilter) {
                 </div>
             </div>
         </article>`;
-    }).join('');
+    });
+
+    if (adHtml && cardsHtml.length > 0) {
+        cardsHtml.splice(Math.min(3, cardsHtml.length), 0, adHtml);
+    }
+    container.innerHTML = cardsHtml.join('');
 }
+
+
 
 
 document.querySelectorAll('#filters button').forEach(btn => {
