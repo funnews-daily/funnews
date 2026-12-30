@@ -499,4 +499,37 @@ footer { background: var(--bg-header); color: #a4b0be; text-align: center; paddi
     gap: 12px;
     flex-wrap: wrap;
 }
+/* Компактная шапка в одну строку */
+.header-content {
+    flex-wrap: nowrap;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 1.55rem;
+    white-space: nowrap;
+}
+
+.nav-controls {
+    flex-wrap: nowrap;
+    gap: 4px;
+}
+
+nav {
+    display: flex;
+    gap: 2px;
+}
+
+nav button, .icon-btn {
+    padding: 5px 8px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+/* На узких экранах (телефонах) разрешаем перенос, чтобы ничего не обрезалось */
+@media (max-width: 1020px) {
+    .header-content, .nav-controls, nav {
+        flex-wrap: wrap;
+    }
+}
 
